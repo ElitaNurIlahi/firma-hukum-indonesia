@@ -1,0 +1,558 @@
+/* ------------------------------------------------------------------
+   Admin panel skin
+   Sits on top of Filament's own stylesheet (see AdminPanelProvider) and
+   repeats the tokens of the public site in app.css: warm paper, ink,
+   hairlines, square surfaces, pill buttons. Crimson marks only the
+   current place and things that need attention.
+------------------------------------------------------------------- */
+:root {
+    --adm-paper: #ffffff;
+    --adm-canvas: #f8f7f4;
+    --adm-stone: #efede8;
+    --adm-line: #e2e0db;
+    --adm-line-strong: #cbc8c0;
+    --adm-ink: #0a0a0b;
+    --adm-muted: #5c5953;
+    --adm-crimson: #9e1b32;
+    --adm-brass: #c5a059;
+    --adm-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fi-body {
+    background: var(--adm-canvas);
+    color: var(--adm-ink);
+    -webkit-font-smoothing: antialiased;
+}
+
+.fi-body ::selection {
+    background: var(--adm-crimson);
+    color: var(--adm-paper);
+}
+
+.fi-body :is(a, button):focus-visible {
+    outline: 2px solid var(--adm-crimson);
+    outline-offset: 2px;
+}
+
+/* Brand -------------------------------------------------------- */
+.adm-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.adm-brand-mark {
+    display: grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    place-items: center;
+    border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+    border-radius: 999px;
+    font-size: 1.125rem;
+    line-height: 1;
+}
+
+/* Sidebar ------------------------------------------------------ */
+.fi-sidebar,
+.fi-sidebar.fi-sidebar-open {
+    border-inline-end: 1px solid var(--adm-line);
+    background: var(--adm-canvas);
+    box-shadow: none;
+}
+
+.fi-sidebar-header {
+    height: 4.75rem;
+    background: transparent;
+    box-shadow: none;
+}
+
+.fi-sidebar-nav {
+    padding-block: 1rem 3rem;
+    scrollbar-color: var(--adm-line-strong) transparent;
+    scrollbar-width: thin;
+}
+
+.fi-sidebar-nav-groups {
+    row-gap: 1.5rem;
+}
+
+.fi-sidebar-group,
+.fi-sidebar-group-items {
+    row-gap: 0;
+}
+
+.fi-sidebar-group-label {
+    color: var(--adm-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.fi-sidebar-group-collapse-button {
+    color: var(--adm-line-strong);
+}
+
+.fi-sidebar-item-icon {
+    display: none;
+}
+
+.fi-sidebar-item-button {
+    padding-block: 0.4rem;
+    border-radius: 0;
+    background: transparent !important;
+}
+
+.fi-sidebar-item-label {
+    color: #3b3935;
+    font-weight: 500;
+    transition: transform 350ms var(--adm-ease), color 150ms ease;
+}
+
+.fi-sidebar-item-button:hover .fi-sidebar-item-label {
+    color: var(--adm-ink);
+    transform: translateX(3px);
+}
+
+.fi-sidebar-item.fi-active .fi-sidebar-item-button::before {
+    position: absolute;
+    inset-block: 0.55rem;
+    inset-inline-start: -1rem;
+    width: 2px;
+    background: var(--adm-crimson);
+    content: '';
+}
+
+.fi-sidebar-item.fi-active .fi-sidebar-item-label {
+    color: var(--adm-ink);
+    font-weight: 700;
+    transform: none;
+}
+
+/* Top bar ------------------------------------------------------ */
+.fi-topbar > nav {
+    height: 4.75rem;
+    border-bottom: 1px solid var(--adm-line);
+    background: var(--adm-canvas);
+    box-shadow: none;
+}
+
+.adm-site-link {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--adm-line-strong);
+    text-underline-offset: 0.35em;
+    transition: text-decoration-color 200ms ease;
+}
+
+.adm-site-link:hover {
+    text-decoration-color: currentColor;
+}
+
+/* Page header -------------------------------------------------- */
+.fi-header-heading {
+    font-size: clamp(1.75rem, 2.6vw, 2.375rem);
+    font-weight: 500;
+    letter-spacing: -0.028em;
+    line-height: 1.15;
+}
+
+.fi-header-subheading {
+    color: var(--adm-muted);
+    font-size: 0.9375rem;
+}
+
+.fi-breadcrumbs a,
+.fi-breadcrumbs span {
+    font-weight: 500;
+}
+
+/* Buttons and badges ------------------------------------------- */
+.fi-btn {
+    border-radius: 999px;
+    box-shadow: none;
+}
+
+.fi-btn:not(.fi-btn-size-xs, .fi-btn-size-sm) {
+    padding-inline: 1.15rem;
+}
+
+.fi-btn.fi-color-gray {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--adm-line-strong);
+}
+
+.fi-btn.fi-color-gray:hover {
+    background: var(--adm-paper);
+    box-shadow: inset 0 0 0 1px var(--adm-ink);
+}
+
+/* Deleting is possible from the header, not promoted by it. */
+.fi-header .fi-btn.fi-color-danger {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--adm-crimson) 45%, transparent);
+    color: var(--adm-crimson);
+}
+
+.fi-header .fi-btn.fi-color-danger:hover {
+    background: var(--adm-crimson);
+    color: var(--adm-paper);
+}
+
+.fi-badge {
+    border-radius: 2px;
+}
+
+/* Surfaces: hairline, no shadow, square ------------------------ */
+.fi-section:not(.fi-aside),
+.fi-section.fi-aside .fi-section-content-ctn,
+.fi-ta-ctn,
+.fi-fo-tabs.fi-contained,
+.fi-fo-repeater-item {
+    border: 1px solid var(--adm-line);
+    border-radius: 0;
+    background: var(--adm-paper);
+    box-shadow: none;
+}
+
+.fi-section-header-heading,
+.fi-ta-header-heading {
+    font-size: 1.0625rem;
+    letter-spacing: -0.015em;
+}
+
+.fi-dropdown-panel {
+    border: 1px solid var(--adm-line);
+    border-radius: 2px;
+    box-shadow: 0 18px 40px -24px rgb(10 10 11 / 0.35);
+}
+
+.fi-dropdown-list-item {
+    border-radius: 0;
+}
+
+.fi-modal-window {
+    border-radius: 2px;
+}
+
+.fi-no-notification {
+    border-radius: 2px;
+}
+
+/* Tables ------------------------------------------------------- */
+.fi-ta-table thead tr,
+.fi-ta-table thead th {
+    background: var(--adm-paper);
+}
+
+.fi-ta-header-cell-label {
+    color: var(--adm-muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+
+.fi-ta-row:hover {
+    background: var(--adm-canvas);
+}
+
+/* Long titles wrap so status and actions stay in view. */
+.fi-ta-cell .fi-ta-text-item-label {
+    display: block;
+    max-width: 24rem;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.fi-ta-cell :is(.fi-ta-text, .fi-ta-col-wrp) {
+    white-space: normal;
+}
+
+.fi-pagination-items {
+    border-radius: 2px;
+    box-shadow: none;
+    outline: 1px solid var(--adm-line);
+}
+
+/* Fields ------------------------------------------------------- */
+.fi-input-wrp,
+.fi-fo-rich-editor,
+.fi-fo-rich-editor trix-editor {
+    border-radius: 2px;
+    box-shadow: none;
+}
+
+.fi-input-wrp {
+    background: var(--adm-paper);
+    outline: 1px solid var(--adm-line-strong);
+    outline-offset: -1px;
+}
+
+.fi-input-wrp:hover {
+    outline-color: #98948a;
+}
+
+.fi-input-wrp:focus-within {
+    --tw-ring-shadow: 0 0 #0000;
+    box-shadow: none;
+    outline: 2px solid var(--adm-ink);
+    outline-offset: -1px;
+}
+
+.fi-input-wrp.fi-invalid {
+    outline-color: var(--adm-crimson);
+}
+
+.fi-fo-field-wrp-label span {
+    font-weight: 600;
+}
+
+.fi-fo-field-wrp-helper-text {
+    color: var(--adm-muted);
+    font-size: 0.8125rem;
+}
+
+.fi-tabs-item,
+.fi-tabs-item.fi-active {
+    border-radius: 0;
+    background: transparent;
+}
+
+.fi-tabs-item.fi-active {
+    box-shadow: inset 0 -2px 0 var(--adm-crimson);
+}
+
+/* Dashboard ---------------------------------------------------- */
+.adm-queue {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-block: 1px solid var(--adm-line);
+}
+
+.adm-queue > a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.5rem 1.25rem 1.6rem;
+    transition: background-color 200ms ease;
+}
+
+.adm-queue > a:hover {
+    background: var(--adm-paper);
+}
+
+.adm-queue-count {
+    color: #98948a;
+    font-size: clamp(2.5rem, 4.4vw, 3.75rem);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1;
+}
+
+.adm-queue-count[data-waiting] {
+    color: var(--adm-crimson);
+}
+
+.adm-queue-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+@media (min-width: 1024px) {
+    .adm-queue {
+        grid-template-columns: repeat(var(--queues), minmax(0, 1fr));
+    }
+
+    .adm-queue > a + a {
+        border-inline-start: 1px solid var(--adm-line);
+    }
+
+    .adm-queue > a:first-child {
+        padding-inline-start: 0;
+    }
+
+    .adm-queue > a:first-child:hover {
+        background: none;
+        text-decoration: underline;
+        text-underline-offset: 0.35em;
+    }
+}
+
+.adm-panel-title {
+    margin-bottom: 1rem;
+    font-size: 1.1875rem;
+    font-weight: 600;
+    letter-spacing: -0.018em;
+}
+
+.adm-content {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+}
+
+.adm-content th {
+    padding: 0 0 0.6rem;
+    color: var(--adm-muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-align: end;
+}
+
+.adm-content th:first-child,
+.adm-content tbody th {
+    text-align: start;
+}
+
+.adm-content tbody tr {
+    border-top: 1px solid var(--adm-line);
+}
+
+.adm-content tbody tr:last-child {
+    border-bottom: 1px solid var(--adm-line);
+}
+
+.adm-content tbody th,
+.adm-content td {
+    padding: 0.85rem 0;
+    color: var(--adm-ink);
+    font-size: 0.9375rem;
+    text-align: end;
+}
+
+.adm-content tbody th {
+    font-weight: 600;
+}
+
+.adm-content td:nth-child(n + 2) {
+    width: 5.5rem;
+}
+
+.adm-content [data-zero] {
+    color: #8a867c;
+}
+
+.adm-content a:hover,
+.adm-consult a:hover strong {
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+}
+
+.adm-consult {
+    border-bottom: 1px solid var(--adm-line);
+}
+
+.adm-consult li {
+    border-top: 1px solid var(--adm-line);
+}
+
+.adm-consult li > * {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.2rem 1rem;
+    padding: 0.85rem 0;
+    font-size: 0.9375rem;
+}
+
+.adm-consult strong {
+    font-weight: 600;
+}
+
+.adm-consult small {
+    color: var(--adm-muted);
+    font-size: 0.8125rem;
+}
+
+.adm-consult [data-new] {
+    color: var(--adm-crimson);
+    font-weight: 600;
+}
+
+.adm-empty {
+    padding-block: 1.25rem;
+    border-block: 1px solid var(--adm-line);
+    color: var(--adm-muted);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+}
+
+@media (min-width: 1024px) {
+    .adm-aside-panel {
+        padding-inline-start: 1.5rem;
+    }
+}
+
+/* Sign in ------------------------------------------------------ */
+.adm-login-aside {
+    display: none;
+}
+
+.fi-simple-main {
+    background: transparent;
+    box-shadow: none;
+}
+
+.fi-simple-header {
+    align-items: flex-start;
+}
+
+.fi-simple-header-heading {
+    font-size: 2rem;
+    font-weight: 500;
+    letter-spacing: -0.028em;
+    text-align: start;
+}
+
+@media (min-width: 1024px) {
+    .fi-simple-layout {
+        padding-inline-start: 50%;
+    }
+
+    .fi-simple-header .fi-logo {
+        display: none !important;
+    }
+
+    .adm-login-aside {
+        position: fixed;
+        inset-block: 0;
+        inset-inline-start: 0;
+        display: flex;
+        width: 50%;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 3rem;
+        background: var(--adm-ink);
+        color: var(--adm-paper);
+    }
+
+    .adm-login-aside p {
+        max-width: 11em;
+        font-size: clamp(2.5rem, 4.2vw, 4rem);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        text-wrap: balance;
+    }
+
+    .adm-login-aside a {
+        color: rgb(255 255 255 / 0.64);
+        font-size: 0.875rem;
+    }
+
+    .adm-login-aside a:hover {
+        color: var(--adm-paper);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fi-sidebar-item-label {
+        transition: none;
+    }
+
+    .fi-sidebar-item-button:hover .fi-sidebar-item-label {
+        transform: none;
+    }
+}

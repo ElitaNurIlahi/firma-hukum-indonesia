@@ -31,9 +31,9 @@ class AdminDashboardTest extends TestCase
         $consultation = Consultation::create(['name' => 'Nama', 'email' => 'a@example.test', 'case_summary' => 'Isi', 'status' => 'new', 'consent_at' => now()]);
 
         $this->get('/admin')->assertOk()->assertSee('Lihat situs')->assertSee('Buat konten');
-        Livewire::test(PendingWork::class)->assertSee('Konsultasi baru')->assertSee('Buka daftar');
-        Livewire::test(LatestConsultations::class)->assertCanSeeTableRecords([$consultation]);
-        Livewire::test(ContentSummary::class)->assertSee('11 data contoh');
+        Livewire::test(PendingWork::class)->assertSee('Konsultasi baru')->assertSeeHtml('data-waiting');
+        Livewire::test(LatestConsultations::class)->assertSee('No. '.$consultation->id)->assertSee('Baru');
+        Livewire::test(ContentSummary::class)->assertSee('Peraturan & putusan')->assertSeeInOrder(['Peraturan', '11', '0', '11']);
     }
 
     /**

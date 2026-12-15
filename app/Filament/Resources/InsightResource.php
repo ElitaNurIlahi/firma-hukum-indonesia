@@ -37,19 +37,19 @@ class InsightResource extends CmsResource
     {
         return [
             Forms\Components\Select::make('tags')
-                ->label('Tags')
+                ->label('Tag')
                 ->options(fn (): array => static::relatedOptions(Tag::class))
                 ->multiple()
                 ->searchable()
                 ->preload(),
             Forms\Components\Select::make('practiceAreas')
-                ->label('Practice areas')
+                ->label('Area praktik')
                 ->options(fn (): array => static::relatedOptions(PracticeArea::class))
                 ->multiple()
                 ->searchable()
                 ->preload(),
             Forms\Components\Select::make('lawyers')
-                ->label('Lawyers')
+                ->label('Praktisi')
                 ->options(fn (): array => static::relatedOptions(Lawyer::class))
                 ->multiple()
                 ->searchable()

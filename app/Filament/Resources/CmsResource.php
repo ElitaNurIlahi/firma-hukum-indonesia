@@ -34,6 +34,7 @@ abstract class CmsResource extends Resource
     protected static array $tableFields = [];
 
     protected static array $hiddenFields = [
+        'scheduled_at',
         'consent_at',
         'created_by',
         'email_hash',

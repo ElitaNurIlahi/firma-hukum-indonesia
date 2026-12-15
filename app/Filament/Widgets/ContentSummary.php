@@ -11,10 +11,9 @@ use App\Filament\Resources\LegalDocumentResource;
 use App\Filament\Resources\PageResource;
 use App\Filament\Resources\PracticeAreaResource;
 use App\Filament\Resources\RegulatoryUpdateResource;
-use Filament\Widgets\StatsOverviewWidget;
-use Filament\Widgets\StatsOverviewWidget\Stat;
+use Filament\Widgets\Widget;
 
-class ContentSummary extends StatsOverviewWidget
+class ContentSummary extends Widget
 {
     private const RESOURCES = [
         InsightResource::class,
@@ -28,41 +27,32 @@ class ContentSummary extends StatsOverviewWidget
         PageResource::class,
     ];
 
-    protected static ?int $sort = 3;
+    protected static ?int $sort = 2;
 
-    protected ?string $heading = 'Konten terbit';
+    protected static string $view = 'filament.widgets.content-summary';
+
+    protected int|string|array $columnSpan = ['lg' => 3];
 
     public static function canView(): bool
     {
         return self::visibleResources() !== [];
     }
 
-    protected function getColumns(): int
+    protected function getViewData(): array
     {
-        return 3;
-    }
-
-    protected function getStats(): array
-    {
-        return array_map(function (string $resource): Stat {
+        return ['rows' => array_map(function (string $resource): array {
             $query = $resource::getEloquentQuery()->withoutTrashed();
-            $drafts = (clone $query)->where('status', 'draft')->count();
             $published = (clone $query)->where('status', 'published');
-            $samples = in_array('is_sample', (new ($resource::getModel()))->getFillable(), true)
-                ? (clone $published)->where('is_sample', true)->count()
-                : 0;
+            $hasSamples = in_array('is_sample', (new ($resource::getModel()))->getFillable(), true);
 
-            $notes = array_filter([
-                $drafts > 0 ? "$drafts draf" : null,
-                $samples > 0 ? "$samples data contoh" : null,
-            ]);
-
-            return Stat::make($resource::getModelLabel(), $published->count())
-                ->icon($resource::getNavigationIcon())
-                ->description($notes === [] ? 'Tidak ada draf' : implode(' · ', $notes))
-                ->color($samples > 0 ? 'warning' : 'gray')
-                ->url($resource::getUrl('index'));
-        }, self::visibleResources());
+            return [
+                'label' => $resource::getModelLabel(),
+                'url' => $resource::getUrl('index'),
+                'published' => $published->count(),
+                'drafts' => (clone $query)->where('status', 'draft')->count(),
+                'samples' => $hasSamples ? (clone $published)->where('is_sample', true)->count() : 0,
+            ];
+        }, self::visibleResources())];
     }
 
     /**

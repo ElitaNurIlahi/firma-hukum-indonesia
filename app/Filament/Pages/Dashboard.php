@@ -10,6 +10,7 @@ use App\Filament\Resources\PageResource;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Pages\Dashboard as BaseDashboard;
+use Filament\Support\Enums\IconPosition;
 
 class Dashboard extends BaseDashboard
 {
@@ -21,9 +22,14 @@ class Dashboard extends BaseDashboard
         PageResource::class,
     ];
 
+    public function getColumns(): array
+    {
+        return ['lg' => 5];
+    }
+
     public function getSubheading(): string
     {
-        return 'Halo, '.auth()->user()->name.'. Ini ringkasan situs hari ini.';
+        return now()->translatedFormat('l, j F Y');
     }
 
     protected function getHeaderActions(): array
@@ -32,20 +38,15 @@ class Dashboard extends BaseDashboard
         foreach (self::CREATABLE as $resource) {
             $create[] = Action::make('create_'.$resource::getPermissionIdentifier())
                 ->label($resource::getModelLabel())
-                ->icon($resource::getNavigationIcon())
                 ->url(fn (): string => $resource::getUrl('create'))
                 ->visible(fn (): bool => $resource::canCreate());
         }
 
         return [
-            Action::make('view_site')
-                ->label('Lihat situs')
-                ->icon('heroicon-o-arrow-top-right-on-square')
-                ->color('gray')
-                ->url(url('/'), shouldOpenInNewTab: true),
             ActionGroup::make($create)
                 ->label('Buat konten')
-                ->icon('heroicon-o-plus')
+                ->icon('heroicon-m-chevron-down')
+                ->iconPosition(IconPosition::After)
                 ->button(),
         ];
     }
