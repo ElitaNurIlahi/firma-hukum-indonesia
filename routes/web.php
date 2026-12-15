@@ -1,46 +1,30 @@
 <?php
 
-use App\Models\Insight;
-use App\Models\Office;
-use App\Models\PracticeArea;
-use App\Models\Testimonial;
+use App\Http\Controllers\ClinicController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\InsightController;
+use App\Http\Controllers\ResearchController;
+use App\Http\Controllers\SearchController;
 use Illuminate\Support\Facades\Route;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
 Route::group([
     'prefix' => LaravelLocalization::setLocale(),
-    'middleware' => ['localeSessionRedirect', 'localizationRedirect'],
+    'middleware' => ['localeSessionRedirect', 'localizationRedirect', 'localize'],
 ], function (): void {
-    Route::get('/', function () {
-        $practiceAreas = PracticeArea::query()
-            ->where('status', 'published')
-            ->where(function ($query): void {
-                $query->whereNull('published_at')
-                    ->orWhere('published_at', '<=', now());
-            })
-            ->orderBy('sort_order')
-            ->limit(6)
-            ->get();
+    Route::get('/', HomeController::class)->name('home');
 
-        $testimonials = Testimonial::displayable()
-            ->orderBy('sort_order')
-            ->limit(3)
-            ->get();
+    Route::get(LaravelLocalization::transRoute('routes.research'), ResearchController::class)->name('research');
 
-        $insights = Insight::query()
-            ->where('status', 'published')
-            ->whereNotNull('published_at')
-            ->where('published_at', '<=', now())
-            ->orderByDesc('published_at')
-            ->limit(3)
-            ->get();
+    Route::get(LaravelLocalization::transRoute('routes.clinic'), [ClinicController::class, 'index'])->name('clinic.index');
+    Route::post(LaravelLocalization::transRoute('routes.clinic_ask'), [ClinicController::class, 'store'])
+        ->middleware('throttle:5,10')
+        ->name('clinic.ask');
+    Route::get(LaravelLocalization::transRoute('routes.clinic_show'), [ClinicController::class, 'show'])->name('clinic.show');
 
-        $office = Office::query()
-            ->where('is_active', true)
-            ->orderByDesc('is_primary')
-            ->orderBy('sort_order')
-            ->first();
+    Route::get(LaravelLocalization::transRoute('routes.insight_show'), [InsightController::class, 'show'])->name('insights.show');
 
-        return view('welcome', compact('insights', 'office', 'practiceAreas', 'testimonials'));
-    })->name('home');
+    Route::get(LaravelLocalization::transRoute('routes.search'), SearchController::class)
+        ->middleware('throttle:60,1')
+        ->name('search');
 });

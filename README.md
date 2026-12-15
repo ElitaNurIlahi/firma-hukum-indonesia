@@ -1,14 +1,16 @@
 # FIRMA HUKUM INDONESIA
 
-Website bilingual dan CMS firma hukum berbasis Laravel. Konten contoh firma, klien, testimoni, dan penghargaan belum ditambahkan; jangan tampilkan klaim tersebut sebelum mendapat persetujuan dan data nyata.
+Website bilingual (Indonesia/Inggris) dan CMS firma hukum berbasis Laravel. Situs publiknya berupa portal riset dan wawasan hukum bergaya editorial: pusat data peraturan, asisten riset, intelijen regulasi, klinik hukum, serta layanan dan profil firma.
 
-## Stack saat ini
+> **Kebijakan konten.** Klaim tentang firma, klien, testimoni, penghargaan, dan sertifikasi **hanya** boleh tampil dari data nyata yang sudah disetujui dan dipublikasikan di CMS. Jangan menambahkan badge (ISO, KAN, dll.), angka, atau penghargaan karangan di template.
+
+## Stack
 
 - Laravel 12, PHP 8.3+, MySQL 8
 - Filament 3, Livewire 3
 - Spatie Translatable, Media Library, Activitylog, Permission
 - Filament Shield dan mcamara Laravel Localization
-- Vite, Tailwind CSS 4
+- Vite 7, Tailwind CSS 4, Alpine.js 3 (plugin focus & collapse), GSAP 3 (ScrollTrigger, SplitText), Lenis
 
 Proyek tidak menggunakan Docker atau Redis. Queue, cache, dan session memakai database.
 
@@ -44,10 +46,122 @@ Proyek tidak menggunakan Docker atau Redis. Queue, cache, dan session memakai da
    ```
 
    Ganti `<user_id>` dengan ID akun admin yang baru dibuat. Panel admin tersedia di `/admin`; halaman publik memakai prefix `/id` dan `/en`.
+
 7. Untuk pengembangan aset, jalankan `npm run dev`. Worker antrean lokal dapat dijalankan dengan `php artisan queue:work`.
+
+Alternatif tanpa virtual host: `composer run dev` menjalankan server, queue, log, dan Vite sekaligus.
+
+## Halaman publik
+
+Semua URL diterjemahkan per bahasa (`lang/{id,en}/routes.php`), dan pengalih bahasa di header memetakan setiap halaman ke padanannya.
+
+| Halaman | Indonesia | English | Sumber data |
+| --- | --- | --- | --- |
+| Beranda (4 pilar) | `/id` | `/en` | CMS + data contoh |
+| Mode Riset (pusat data + asisten) | `/id/riset` | `/en/research` | Data contoh |
+| Klinik Hukum | `/id/klinik` | `/en/legal-clinic` | Data contoh |
+| Jawaban klinik | `/id/klinik/{slug}` | `/en/legal-clinic/{slug}` | Data contoh |
+| Ajukan pertanyaan (POST) | `/id/klinik/ajukan` | `/en/legal-clinic/ask` | Disimpan ke **Konsultasi** di CMS |
+| Artikel wawasan | `/id/wawasan/{slug}` | `/en/insights/{slug}` | CMS (Insight) |
+| Pencarian (JSON, untuk `Ctrl/⌘ + K`) | `/id/cari?q=&scope=` | `/en/search?q=&scope=` | CMS + data contoh |
+
+Struktur beranda mengikuti empat pilar navigasi (lihat `app/Support/Navigation.php`):
+
+1. **Riset & Intelijen**: asisten riset AI, Pusat Data (5 koleksi), Analisis Hukum, Intelijen Regulasi dengan skala dampak.
+2. **Solusi & Layanan**: bento grid layanan korporat dan area praktik dari CMS.
+3. **Wawasan Hukum**: insight dari CMS, kanal berita, Klinik Hukum (16 kategori), indeks jurnal/video/infografik.
+4. **Acara, Edukasi & Firma**: acara, kelas daring, pendidikan profesi advokat, penghargaan dan tim praktisi dari CMS.
+
+### Data CMS vs. data contoh
+
+- **Dari CMS:** area praktik, insight, pengacara, penghargaan, testimoni (hanya yang punya bukti consent), kantor, dan tautan footer (`NavigationItem` dengan placement `footer`). Bagian tanpa data menampilkan keterangan kosong, bukan isi karangan.
+- **Data contoh** (`app/Support/PortalContent.php`): peraturan, putusan, konsolidasi, intelijen regulasi, tanya-jawab klinik, acara, dan kelas. Hanya peraturan dan putusan nyata yang dicantumkan, dan setiap bagian yang memakainya diberi label **"Data contoh"**. Koleksi yang belum bisa diisi akurat (Yurisprudensi, Peraturan Daerah) sengaja dibiarkan kosong. Ganti kelas ini dengan model/CMS sebelum produksi.
+- Fitur bertanda **"Segera"** (jurnal, video & podcast, infografik, liputan mendalam, solusi kampus) belum punya halaman.
+- **Asisten riset** saat ini menelusuri dan menautkan dokumen lewat endpoint pencarian; belum memanggil model AI dan tidak menyusun jawaban.
+
+## Arsitektur frontend
+
+```
+resources/
+├── css/app.css              # Design tokens (@theme) + komponen editorial
+├── js/
+│   ├── app.js               # Bootstrap Alpine + plugin, lalu motion
+│   ├── ui.js                # Store global: menu, palette, drawer, shortcut Ctrl/⌘+K
+│   ├── components.js        # siteHeader, tabs, commandPalette, research, readingProgress
+│   └── motion.js            # Lenis + GSAP ScrollTrigger/SplitText
+└── views/
+    ├── layouts/site.blade.php
+    ├── partials/            # header, mega-menu, command-palette, drawer, footer, article-meta
+    ├── components/          # <x-glyph>, <x-impact>, <x-sample-badge>
+    ├── home.blade.php
+    ├── research/index.blade.php
+    ├── clinic/{index,show}.blade.php
+    └── insights/show.blade.php
+```
+
+> Ikon memakai `<x-glyph name="…">`, bukan `<x-icon>`, karena nama itu sudah dipakai blade-icons bawaan Filament.
+
+### Design tokens
+
+Didefinisikan di blok `@theme` pada `resources/css/app.css`, sehingga langsung tersedia sebagai utility Tailwind (`bg-obsidian`, `text-crimson`, `font-serif`, `ease-[var(--ease-editorial)]`, …).
+
+| Kelompok | Token |
+| --- | --- |
+| Permukaan gelap | `obsidian #0A0A0B`, `charcoal #141416`, `graphite #1D1D20` |
+| Permukaan terang | `alabaster #F8F7F4`, `paper #FFFFFF`, `stone #EFEDE8` |
+| Garis | `line #E2E0DB`, `line-dark rgba(255,255,255,.12)` |
+| Aksen | `crimson #9E1B32` (di permukaan terang), `brass #C5A059` (di permukaan gelap), dipisah demi kontras |
+| Dampak | `impact-high`, `impact-mid`, `impact-low` |
+| Tipografi | `font-serif` Instrument Serif, `font-sans` Plus Jakarta Sans, `font-mono` JetBrains Mono |
+| Ukuran | `text-display`, `text-headline`, `text-title`, `text-micro` |
+| Ruang | `spacing-gutter`, `spacing-section`, `spacing-header` |
+| Gerak | `ease-editorial cubic-bezier(.16,1,.3,1)`, `ease-elastic`, `duration-fast/base/slow/reveal` |
+
+Font dimuat dari fonts.bunny.net. Kelas `.on-dark` pada sebuah kontainer membalik warna border, chip, field, dan focus ring untuk permukaan gelap.
+
+### Gerak (motion)
+
+| Atribut / kelas | Efek |
+| --- | --- |
+| `.mask-line` | Headline hero muncul baris per baris (CSS, jalan tanpa menunggu JS) |
+| `data-reveal` | Headline seksi: masked line reveal via SplitText saat masuk viewport |
+| `data-hairline` | Garis pemisah tergambar dari kiri ke kanan |
+| `data-clip` / `data-clip-inner` | Clip-path reveal + zoom-out halus |
+| `data-stagger` / `data-stagger-item` | Baris feed muncul berurutan (50 ms) |
+| `data-parallax="n"` | Parallax berbasis scroll |
+| `data-magnetic` | Tombol tertarik ke kursor (hanya pointer presisi) |
+| `.tab-indicator` | Garis bawah tab berpindah secara elastis |
+
+Semua animasi hanya memakai `transform`, `opacity`, dan `clip-path`. Jika pengguna mengaktifkan `prefers-reduced-motion`, Lenis dan GSAP tidak dijalankan dan animasi CSS dimatikan. Konten tetap terlihat meskipun JavaScript gagal dimuat.
+
+### Aksesibilitas
+
+Skip link, `Ctrl/⌘ + K` atau `/` untuk pencarian, combobox dengan navigasi panah, focus trap pada palette dan drawer, `inert` pada konten di belakang mega-menu, tab yang bisa dipakai dengan keyboard, serta `Esc` untuk menutup overlay.
+
+## Keamanan
+
+- HTML insight dari RichEditor disanitasi dengan `Str::sanitizeHtml()` sebelum dirender, karena role Penulis dapat mengisinya.
+- Formulir klinik divalidasi, dibatasi 5 kiriman per 10 menit, mewajibkan persetujuan, dan disimpan ke tabel `consultations` dengan encrypted casts.
+- Endpoint pencarian dibatasi 60 permintaan per menit dan hanya mengembalikan konten yang sudah dipublikasikan.
+
+## Pengujian
+
+```powershell
+php artisan test
+vendor\bin\pint
+```
+
+`tests/Feature/PortalPagesTest.php` mencakup halaman publik, pencarian, penyimpanan pertanyaan klinik, sanitasi HTML, dan redirect slug antarbahasa.
 
 ## Status tahap
 
 Fondasi CMS Filament 3 mencakup CRUD konten bilingual, pengacara, praktik, insight, klien/testimoni, karier, booking/konsultasi, inbox, newsletter, SEO, pengaturan situs, dan pengguna. Role memakai permission checks per resource; Penulis hanya melihat dan mengubah insight miliknya, sedangkan pengaturan role dan ekspor data sensitif dibatasi permission khusus. Data konsultasi, booking, pesan, newsletter, dan lamaran memakai encrypted casts. Dokumen, lampiran, dan bukti persetujuan disimpan pada disk privat; klien/testimoni memerlukan aksi pencatatan consent beserta bukti sebelum data dapat ditampilkan publik.
 
-Migrasi telah diuji pada SQLite sementara; migrasi MySQL Laragon belum dijalankan. Frontend yang sepenuhnya digerakkan CMS, alur autentikator 2FA, enkripsi file at-rest, dan pemeriksaan akhir aksesibilitas masih perlu diselesaikan sebelum produksi.
+Frontend portal (beranda, mode riset, klinik, artikel, pencarian) sudah terpasang dan terhubung ke CMS untuk konten yang modelnya tersedia.
+
+Belum selesai sebelum produksi:
+
+- Model/CMS untuk pusat data, intelijen regulasi, klinik, acara, dan kelas (pengganti `PortalContent`).
+- Integrasi AI untuk asisten riset, serta akun pengguna dan langganan PRO.
+- Halaman korporat di footer (buat sebagai `NavigationItem` footer di CMS).
+- Migrasi MySQL Laragon, alur autentikator 2FA, enkripsi file at-rest, dan pemeriksaan visual serta aksesibilitas di browser.
