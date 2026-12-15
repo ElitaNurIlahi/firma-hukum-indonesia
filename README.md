@@ -79,6 +79,7 @@ Struktur beranda mengikuti empat pilar navigasi (lihat `app/Support/Navigation.p
 - **Konten situs:** artikel (dengan gambar sampul), praktisi (dengan foto), area praktik, penghargaan, testimoni (hanya yang punya bukti consent), kantor, halaman bebas (`/id/halaman/{slug}`, otomatis tampil di footer), dan tautan footer.
 - **Portal hukum:** peraturan & putusan, intelijen regulasi, klinik hukum dan kategorinya, acara, kelas daring, dan seri analisis. Acara yang sudah lewat hilang sendiri dari beranda.
 - **Teks situs** (`/admin/teks-situs`): nama firma, hero, judul bagian, menu, dan footer dalam dua bahasa. Nilai bawaan ada di `lang/{id,en}/portal.php`; hanya perubahannya yang disimpan di database.
+- **Dasbor** (`/admin`): antrean yang perlu ditindaklanjuti, konsultasi terbaru, dan jumlah konten terbit, draf, serta data contoh. Isinya mengikuti izin tiap role.
 - **Data contoh:** `PortalContentSeeder` mengisi Portal hukum dengan peraturan dan putusan nyata, hanya bila tabelnya masih kosong. Entri bertanda `Data contoh` membuat bagiannya diberi label di situs. Koleksi yang belum bisa diisi akurat (Yurisprudensi, Peraturan Daerah) sengaja dibiarkan kosong.
 - Fitur bertanda **"Segera"** (jurnal, video & podcast, infografik, liputan mendalam, solusi kampus) belum punya halaman.
 - **Asisten riset** saat ini menelusuri dan menautkan dokumen lewat endpoint pencarian; belum memanggil model AI dan tidak menyusun jawaban.
