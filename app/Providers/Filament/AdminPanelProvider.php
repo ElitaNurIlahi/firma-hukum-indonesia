@@ -7,6 +7,7 @@ use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationGroup;
 use Filament\Pages;
 use Filament\Panel;
 use Filament\PanelProvider;
@@ -29,6 +30,11 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->font('Plus Jakarta Sans')
+            ->brandName('Admin '.config('app.name'))
+            ->navigationGroups(array_map(
+                fn (string $group): NavigationGroup => NavigationGroup::make(fn (): string => __('cms.groups.'.$group)),
+                ['Website content', 'Legal portal', 'Client operations', 'Careers', 'Site configuration', 'System'],
+            ))
             ->colors([
                 'primary' => Color::Amber,
             ])

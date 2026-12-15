@@ -37,10 +37,14 @@
 
         <div class="shell mt-14">
             <div class="cover-type aspect-[21/8] min-h-56" data-clip>
+                @if ($cover = $insight->getFirstMediaUrl('cover'))
+                    <img src="{{ $cover }}" alt="" class="absolute inset-0 size-full object-cover">
+                @else
                 <div class="absolute inset-0 flex items-end justify-between p-8 sm:p-12" data-clip-inner>
                     <span class="meta text-xs text-brass">{{ $insight->category?->name }}</span>
                     <span class="font-display text-[clamp(6rem,16vw,14rem)] leading-[0.7] text-paper/10" aria-hidden="true">§</span>
                 </div>
+                @endif
             </div>
         </div>
 

@@ -2,6 +2,7 @@
 
 return [
     'meta' => [
+        'brand' => 'Firma Hukum Indonesia',
         'description' => 'Legal research, regulatory insight, and business counsel in one calm, readable place.',
         'tagline' => 'Legal Research & Counsel',
     ],
@@ -137,6 +138,10 @@ return [
         'events_title' => 'Events & Training',
         'courses_title' => 'Online Courses',
         'modules' => ':count modules',
+        'events_empty' => 'No upcoming events yet.',
+        'courses_empty' => 'No courses open yet.',
+        'intel_empty' => 'No regulatory updates yet.',
+        'register' => 'Register',
         'advocate_title' => 'Advocate Professional Education',
         'advocate_copy' => 'A structured preparation programme for the advocate profession. Schedules and partner institutions will be announced on this page.',
         'advocate_cta' => 'Register interest',
@@ -249,6 +254,7 @@ return [
             'clinic' => 'Clinic',
             'intelligence' => 'Intelligence',
             'event' => 'Event',
+            'page' => 'Page',
             'course' => 'Course',
             'analysis' => 'Analysis',
         ],

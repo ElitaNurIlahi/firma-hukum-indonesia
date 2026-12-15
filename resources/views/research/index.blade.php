@@ -29,7 +29,7 @@
                     <p class="mt-3 max-w-xl" :class="focus ? 'text-muted-dark' : 'text-muted'">{{ __('portal.research.intro') }}</p>
                 </div>
                 <div class="flex items-center gap-3 pb-1">
-                    <x-sample-badge />
+                    @if ($documents->contains('sample', true)) <x-sample-badge /> @endif
                     <button type="button" x-on:click="focus = !focus" :aria-pressed="focus.toString()" class="chip gap-2">
                         <x-glyph name="focus" :size="14" /> {{ __('portal.research.focus') }}
                     </button>
@@ -135,7 +135,7 @@
                             </dl>
                             <h3 class="field-label mt-12">{{ __('portal.research.summary') }}</h3>
                             <p class="mt-4 text-[1.125rem] leading-[1.8]" x-text="current.summary"></p>
-                            <a :href="current.source" target="_blank" rel="noopener noreferrer" class="group mt-12 inline-flex items-center gap-3 text-sm font-semibold">
+                            <a x-show="current.source" :href="current.source" target="_blank" rel="noopener noreferrer" class="group mt-12 inline-flex items-center gap-3 text-sm font-semibold">
                                 <span class="link-slide">{{ __('portal.research.source') }}</span> <x-glyph name="arrow-ne" :size="14" class="arrow-diagonal" />
                             </a>
                         </div>

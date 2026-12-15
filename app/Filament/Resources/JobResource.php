@@ -18,7 +18,7 @@ class JobResource extends CmsResource
 
     protected static array $tableFields = ['title', 'status', 'closes_at'];
 
-    protected static array $selectOptions = ['employment_type' => ['contract' => 'Contract', 'internship' => 'Internship', 'full_time' => 'Full time', 'part_time' => 'Part time'], 'status' => ['archived' => 'Archived', 'published' => 'Published', 'draft' => 'Draft']];
+    protected static array $selectOptions = ['employment_type' => ['contract' => 'Contract', 'internship' => 'Internship', 'full_time' => 'Full time', 'part_time' => 'Part time'], 'status' => ['archived' => 'Arsip', 'published' => 'Terbit', 'draft' => 'Draf']];
 
     protected static array $mediaCollections = [];
 

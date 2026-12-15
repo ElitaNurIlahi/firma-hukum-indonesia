@@ -2,6 +2,7 @@
 
 return [
     'meta' => [
+        'brand' => 'Firma Hukum Indonesia',
         'description' => 'Riset hukum, wawasan regulasi, dan pendampingan bisnis dalam satu tempat yang tenang dan mudah dibaca.',
         'tagline' => 'Riset & Pendampingan Hukum',
     ],
@@ -18,7 +19,7 @@ return [
     ],
 
     'header' => [
-        'search' => 'Cari peraturan, analisis, klinik…',
+        'search' => 'peraturan, analisis, klinik..',
         'search_short' => 'Cari',
         'menu' => 'Menu',
         'close' => 'Tutup',
@@ -137,6 +138,10 @@ return [
         'events_title' => 'Acara & Pelatihan',
         'courses_title' => 'Kelas Daring',
         'modules' => ':count modul',
+        'events_empty' => 'Belum ada acara mendatang.',
+        'courses_empty' => 'Belum ada kelas yang dibuka.',
+        'intel_empty' => 'Belum ada pembaruan regulasi.',
+        'register' => 'Daftar',
         'advocate_title' => 'Pendidikan Profesi Advokat',
         'advocate_copy' => 'Program persiapan profesi advokat dengan kurikulum terstruktur. Jadwal dan kerja sama penyelenggara diumumkan melalui halaman ini.',
         'advocate_cta' => 'Daftar minat',
@@ -164,7 +169,7 @@ return [
         'title' => 'Mode Riset',
         'intro' => 'Telusuri koleksi, saring hasil, dan baca dokumen berdampingan dengan asisten riset.',
         'filter' => 'Saring',
-        'filter_query' => 'Cari di koleksi ini',
+        'filter_query' => 'di koleksi ini',
         'filter_year' => 'Tahun',
         'filter_status' => 'Status',
         'filter_type' => 'Jenis',
@@ -222,7 +227,7 @@ return [
 
     'search' => [
         'title' => 'Pencarian',
-        'placeholder' => 'Ketik untuk mencari…',
+        'placeholder' => 'Ketik untuk mencari',
         'hint' => 'Tekan',
         'hint_suffix' => 'untuk membuka dari mana saja',
         'empty' => 'Tidak ada hasil untuk ":q".',
@@ -249,6 +254,7 @@ return [
             'clinic' => 'Klinik',
             'intelligence' => 'Intelijen',
             'event' => 'Acara',
+            'page' => 'Halaman',
             'course' => 'Kelas',
             'analysis' => 'Analisis',
         ],

@@ -18,7 +18,7 @@ class PageResource extends CmsResource
 
     protected static array $tableFields = ['title', 'slug_id', 'status', 'published_at'];
 
-    protected static array $selectOptions = ['status' => ['archived' => 'Archived', 'published' => 'Published', 'draft' => 'Draft']];
+    protected static array $selectOptions = ['status' => ['archived' => 'Arsip', 'published' => 'Terbit', 'draft' => 'Draf']];
 
     protected static array $mediaCollections = [];
 

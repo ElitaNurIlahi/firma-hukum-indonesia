@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Consultation;
 use App\Models\Insight;
+use Database\Seeders\PortalContentSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Mcamara\LaravelLocalization\Middleware\LaravelLocalizationRedirectFilter;
 use Mcamara\LaravelLocalization\Middleware\LaravelLocalizationRoutes;
@@ -25,6 +26,7 @@ class PortalPagesTest extends TestCase
             LaravelLocalizationRoutes::class,
         ]);
         app()->setLocale('id');
+        $this->seed(PortalContentSeeder::class);
     }
 
     public function test_homepage_renders_all_four_pillars_and_labels_sample_content(): void

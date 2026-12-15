@@ -77,4 +77,9 @@ class Insight extends Model implements HasMedia
     {
         return $this->morphMany(ContentRevision::class, 'revisionable');
     }
+
+    public function registerMediaCollections(): void
+    {
+        $this->addMediaCollection('cover')->useDisk('public')->singleFile();
+    }
 }

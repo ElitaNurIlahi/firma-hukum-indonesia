@@ -22,7 +22,7 @@ class HomeController extends Controller
             ->get();
 
         $insights = Insight::query()
-            ->with('category')
+            ->with(['category', 'media'])
             ->where('status', 'published')
             ->whereNotNull('published_at')
             ->where('published_at', '<=', now())
@@ -32,6 +32,7 @@ class HomeController extends Controller
             ->get();
 
         $lawyers = Lawyer::query()
+            ->with('media')
             ->where('status', 'published')
             ->where(fn ($query) => $query->whereNull('published_at')->orWhere('published_at', '<=', now()))
             ->orderBy('sort_order')

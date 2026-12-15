@@ -36,7 +36,7 @@ class ClinicController extends Controller
         return view('clinic.show', [
             'question' => $question,
             'categories' => PortalContent::clinicCategories(),
-            'document' => $question['related_doc'] ? PortalContent::document($question['related_doc']) : null,
+            'document' => $question['document'],
             'related' => PortalContent::clinic()
                 ->where('slug', '!=', $slug)
                 ->sortByDesc(fn (array $item): bool => $item['category'] === $question['category'])

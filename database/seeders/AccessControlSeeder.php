@@ -42,6 +42,13 @@ class AccessControlSeeder extends Seeder
             'redirect',
             'content_revision',
             'user',
+            'legal_document',
+            'regulatory_update',
+            'clinic_category',
+            'clinic_question',
+            'event',
+            'course',
+            'analysis_series',
         ];
 
         $prefixes = [
@@ -118,6 +125,13 @@ class AccessControlSeeder extends Seeder
             'seo_metadata',
             'redirect',
             'content_revision',
+            'legal_document',
+            'regulatory_update',
+            'clinic_category',
+            'clinic_question',
+            'event',
+            'course',
+            'analysis_series',
         ];
         $editorPermissions = $this->permissionsForResources($permissionsByResource, $editorResources);
         $editorPermissions = array_merge($editorPermissions, [

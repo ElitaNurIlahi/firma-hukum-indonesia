@@ -41,6 +41,7 @@ Proyek tidak menggunakan Docker atau Redis. Queue, cache, dan session memakai da
    ```powershell
    php artisan migrate --no-interaction
    php artisan db:seed --no-interaction
+   php artisan storage:link
    php artisan make:filament-user
    php artisan shield:super-admin --user=<user_id> --panel=admin --no-interaction
    ```
@@ -57,13 +58,14 @@ Semua URL diterjemahkan per bahasa (`lang/{id,en}/routes.php`), dan pengalih bah
 
 | Halaman | Indonesia | English | Sumber data |
 | --- | --- | --- | --- |
-| Beranda (4 pilar) | `/id` | `/en` | CMS + data contoh |
-| Mode Riset (pusat data + asisten) | `/id/riset` | `/en/research` | Data contoh |
-| Klinik Hukum | `/id/klinik` | `/en/legal-clinic` | Data contoh |
-| Jawaban klinik | `/id/klinik/{slug}` | `/en/legal-clinic/{slug}` | Data contoh |
+| Beranda (4 pilar) | `/id` | `/en` | CMS |
+| Mode Riset (pusat data + asisten) | `/id/riset` | `/en/research` | CMS |
+| Klinik Hukum | `/id/klinik` | `/en/legal-clinic` | CMS |
+| Jawaban klinik | `/id/klinik/{slug}` | `/en/legal-clinic/{slug}` | CMS |
 | Ajukan pertanyaan (POST) | `/id/klinik/ajukan` | `/en/legal-clinic/ask` | Disimpan ke **Konsultasi** di CMS |
-| Artikel wawasan | `/id/wawasan/{slug}` | `/en/insights/{slug}` | CMS (Insight) |
-| Pencarian (JSON, untuk `Ctrl/⌘ + K`) | `/id/cari?q=&scope=` | `/en/search?q=&scope=` | CMS + data contoh |
+| Artikel wawasan | `/id/wawasan/{slug}` | `/en/insights/{slug}` | CMS (Artikel wawasan) |
+| Halaman bebas | `/id/halaman/{slug}` | `/en/pages/{slug}` | CMS (Halaman) |
+| Pencarian (JSON, untuk `Ctrl/⌘ + K`) | `/id/cari?q=&scope=` | `/en/search?q=&scope=` | CMS |
 
 Struktur beranda mengikuti empat pilar navigasi (lihat `app/Support/Navigation.php`):
 
@@ -74,8 +76,10 @@ Struktur beranda mengikuti empat pilar navigasi (lihat `app/Support/Navigation.p
 
 ### Data CMS vs. data contoh
 
-- **Dari CMS:** area praktik, insight, pengacara, penghargaan, testimoni (hanya yang punya bukti consent), kantor, dan tautan footer (`NavigationItem` dengan placement `footer`). Bagian tanpa data menampilkan keterangan kosong, bukan isi karangan.
-- **Data contoh** (`app/Support/PortalContent.php`): peraturan, putusan, konsolidasi, intelijen regulasi, tanya-jawab klinik, acara, dan kelas. Hanya peraturan dan putusan nyata yang dicantumkan, dan setiap bagian yang memakainya diberi label **"Data contoh"**. Koleksi yang belum bisa diisi akurat (Yurisprudensi, Peraturan Daerah) sengaja dibiarkan kosong. Ganti kelas ini dengan model/CMS sebelum produksi.
+- **Konten situs:** artikel (dengan gambar sampul), praktisi (dengan foto), area praktik, penghargaan, testimoni (hanya yang punya bukti consent), kantor, halaman bebas (`/id/halaman/{slug}`, otomatis tampil di footer), dan tautan footer.
+- **Portal hukum:** peraturan & putusan, intelijen regulasi, klinik hukum dan kategorinya, acara, kelas daring, dan seri analisis. Acara yang sudah lewat hilang sendiri dari beranda.
+- **Teks situs** (`/admin/teks-situs`): nama firma, hero, judul bagian, menu, dan footer dalam dua bahasa. Nilai bawaan ada di `lang/{id,en}/portal.php`; hanya perubahannya yang disimpan di database.
+- **Data contoh:** `PortalContentSeeder` mengisi Portal hukum dengan peraturan dan putusan nyata, hanya bila tabelnya masih kosong. Entri bertanda `Data contoh` membuat bagiannya diberi label di situs. Koleksi yang belum bisa diisi akurat (Yurisprudensi, Peraturan Daerah) sengaja dibiarkan kosong.
 - Fitur bertanda **"Segera"** (jurnal, video & podcast, infografik, liputan mendalam, solusi kampus) belum punya halaman.
 - **Asisten riset** saat ini menelusuri dan menautkan dokumen lewat endpoint pencarian; belum memanggil model AI dan tidak menyusun jawaban.
 
@@ -161,7 +165,7 @@ Frontend portal (beranda, mode riset, klinik, artikel, pencarian) sudah terpasan
 
 Belum selesai sebelum produksi:
 
-- Model/CMS untuk pusat data, intelijen regulasi, klinik, acara, dan kelas (pengganti `PortalContent`).
+- Halaman publik untuk studi kasus, klien, dan lowongan; layar admin Blok beranda, Metadata SEO, Redirect, Pengaturan situs, dan Pengaturan aksesibilitas belum memengaruhi situs.
 - Integrasi AI untuk asisten riset, serta akun pengguna dan langganan PRO.
-- Halaman korporat di footer (buat sebagai `NavigationItem` footer di CMS).
+- Isi halaman korporat di footer (buat lewat menu **Halaman** di CMS).
 - Migrasi MySQL Laragon, alur autentikator 2FA, enkripsi file at-rest, dan pemeriksaan visual serta aksesibilitas di browser.

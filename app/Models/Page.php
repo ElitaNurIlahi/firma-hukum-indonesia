@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
@@ -45,5 +46,15 @@ class Page extends Model implements HasMedia
     public function revisions(): MorphMany
     {
         return $this->morphMany(ContentRevision::class, 'revisionable');
+    }
+
+    public function scopePublished(Builder $query): Builder
+    {
+        return $query->where('status', 'published')->where('published_at', '<=', now());
+    }
+
+    public function localizedSlug(): string
+    {
+        return app()->getLocale() === 'en' ? $this->slug_en : $this->slug_id;
     }
 }

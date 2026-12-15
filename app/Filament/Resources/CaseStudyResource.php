@@ -18,7 +18,7 @@ class CaseStudyResource extends CmsResource
 
     protected static array $tableFields = ['title', 'is_anonymized', 'status'];
 
-    protected static array $selectOptions = ['status' => ['archived' => 'Archived', 'published' => 'Published', 'draft' => 'Draft']];
+    protected static array $selectOptions = ['status' => ['archived' => 'Arsip', 'published' => 'Terbit', 'draft' => 'Draf']];
 
     protected static array $mediaCollections = [];
 

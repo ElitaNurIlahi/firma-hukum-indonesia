@@ -42,7 +42,10 @@
                 <div>
                     <h2 class="field-label">{{ __('portal.footer.corporate') }}</h2>
                     <ul class="mt-5 grid gap-3 text-sm">
-                        @forelse ($footerLinks as $link)
+                        @foreach ($footerPages as $page)
+                            <li><a href="{{ route('pages.show', ['slug' => $page->localizedSlug()]) }}" class="link-slide text-paper/80 hover:text-paper">{{ $page->title }}</a></li>
+                        @endforeach
+                        @foreach ($footerLinks as $link)
                             <li>
                                 @if ($link->url)
                                     <a href="{{ $link->url }}" class="link-slide text-paper/80 hover:text-paper">{{ $link->label }}</a>
@@ -50,12 +53,13 @@
                                     <span class="text-paper/45">{{ $link->label }}</span>
                                 @endif
                             </li>
-                        @empty
+                        @endforeach
+                        @if ($footerPages->isEmpty() && $footerLinks->isEmpty())
                             {{-- Until these pages exist in the CMS, list them without pretending they are links. --}}
                             @foreach (__('portal.footer.corporate_items') as $label)
                                 <li class="text-paper/45">{{ $label }}</li>
                             @endforeach
-                        @endforelse
+                        @endif
                     </ul>
                 </div>
             </div>

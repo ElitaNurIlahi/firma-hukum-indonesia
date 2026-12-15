@@ -18,6 +18,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -96,13 +97,13 @@ abstract class CmsResource extends Resource
 
         foreach (static::$tableFields as $field) {
             $columnName = static::tableColumnName($model, $field);
-            $isBooleanColumn = in_array($field, ['is_active', 'is_enabled', 'is_featured', 'is_primary', 'is_anonymized', 'is_available', 'accepts_direct_booking'], true);
+            $isBooleanColumn = in_array($field, ['is_active', 'is_enabled', 'is_featured', 'is_primary', 'is_anonymized', 'is_available', 'is_sample', 'accepts_direct_booking'], true);
             $column = $isBooleanColumn
                 ? Tables\Columns\IconColumn::make($columnName)
                 : Tables\Columns\TextColumn::make($columnName);
 
             $column
-                ->label(Str::headline($field))
+                ->label(static::fieldLabel($field))
                 ->toggleable()
                 ->searchable();
 
@@ -115,12 +116,15 @@ abstract class CmsResource extends Resource
                     ->limit(80);
             } elseif ($field === 'status') {
                 $column->badge()
+                    ->formatStateUsing(fn (?string $state): string => (static::$selectOptions['status'] ?? static::statusOptions())[$state] ?? (string) $state)
                     ->color(fn (?string $state): string => match ($state) {
                         'published', 'confirmed', 'hired', 'resolved' => 'success',
                         'draft', 'pending', 'submitted', 'new' => 'warning',
                         'cancelled', 'rejected', 'unsubscribed' => 'danger',
                         default => 'gray',
                     });
+            } elseif (isset(static::$selectOptions[$field])) {
+                $column->formatStateUsing(fn (mixed $state): string => (string) (static::$selectOptions[$field][$state] ?? $state));
             } elseif ($isBooleanColumn) {
                 $column->boolean();
             }
@@ -222,6 +226,30 @@ abstract class CmsResource extends Resource
         return ! static::$readOnly && static::$allowCreate && static::userCan('create');
     }
 
+    public static function getModelLabel(): string
+    {
+        $key = 'cms.resources.'.static::$permissionIdentifier;
+
+        return Lang::has($key) ? __($key) : parent::getModelLabel();
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return static::getModelLabel();
+    }
+
+    public static function getNavigationGroup(): ?string
+    {
+        return __('cms.groups.'.static::$navigationGroup);
+    }
+
+    protected static function fieldLabel(string $field): string
+    {
+        $key = 'cms.fields.'.$field;
+
+        return Lang::has($key) ? __($key) : Str::headline($field);
+    }
+
     public static function getPermissionIdentifier(): string
     {
         return static::$permissionIdentifier;
@@ -299,9 +327,9 @@ abstract class CmsResource extends Resource
         $actions = [];
 
         foreach (static::$mediaCollections as $collection => $disk) {
-            $isImageCollection = $collection === 'logo';
+            $isImageCollection = in_array($collection, ['logo', 'photo', 'cover'], true);
             $actions[] = Tables\Actions\Action::make('upload_'.$collection)
-                ->label('Kelola '.Str::headline($collection))
+                ->label('Unggah '.Str::lcfirst(static::fieldLabel($collection)))
                 ->icon('heroicon-o-paper-clip')
                 ->form([
                     Forms\Components\FileUpload::make('files')
@@ -362,12 +390,16 @@ abstract class CmsResource extends Resource
             $field->required();
         }
 
+        if (Lang::has('cms.hints.'.$attribute)) {
+            $field->helperText(__('cms.hints.'.$attribute));
+        }
+
         return $field;
     }
 
     protected static function makeFormField(string $statePath, string $attribute, Model $model): Forms\Components\Field
     {
-        $label = Str::headline($attribute);
+        $label = static::fieldLabel($attribute);
 
         if ($attribute === 'password') {
             return Forms\Components\TextInput::make($statePath)
@@ -466,7 +498,7 @@ abstract class CmsResource extends Resource
                 ->numeric();
         }
 
-        if (in_array($attribute, ['sort_order', 'capacity', 'slot_duration_minutes', 'weekday', 'award_year'], true)) {
+        if (in_array($attribute, ['sort_order', 'capacity', 'slot_duration_minutes', 'weekday', 'award_year', 'modules', 'year'], true)) {
             $input = Forms\Components\TextInput::make($statePath)
                 ->label($label)
                 ->numeric()
@@ -474,7 +506,7 @@ abstract class CmsResource extends Resource
 
             if ($attribute === 'weekday') {
                 $input->maxValue(6);
-            } elseif (in_array($attribute, ['capacity', 'slot_duration_minutes'], true)) {
+            } elseif (in_array($attribute, ['capacity', 'slot_duration_minutes', 'modules'], true)) {
                 $input->minValue(1);
             }
 
@@ -488,7 +520,7 @@ abstract class CmsResource extends Resource
             return Forms\Components\TimePicker::make($statePath)->label($label)->seconds(false);
         }
 
-        if (in_array($attribute, ['valid_from', 'valid_until', 'exception_date'], true)) {
+        if (in_array($attribute, ['valid_from', 'valid_until', 'exception_date', 'issued_at'], true)) {
             return Forms\Components\DatePicker::make($statePath)->label($label);
         }
 
@@ -525,6 +557,7 @@ abstract class CmsResource extends Resource
             'summary',
             'quote',
             'person_role',
+            'legal_basis',
         ], true)) {
             return Forms\Components\Textarea::make($statePath)
                 ->label($label)
@@ -536,8 +569,13 @@ abstract class CmsResource extends Resource
             ->label($label)
             ->maxLength(255);
 
-        if (in_array($attribute, ['slug_id', 'slug_en', 'from_path', 'key'], true)) {
+        if (in_array($attribute, ['slug', 'slug_id', 'slug_en', 'from_path', 'key'], true)) {
             $input->unique(ignoreRecord: true)->required();
+        }
+
+        if (in_array($attribute, ['slug', 'slug_id', 'slug_en'], true)) {
+            $input->regex('/^[a-z0-9]+(?:-[a-z0-9]+)*$/')
+                ->validationMessages(['regex' => 'Gunakan huruf kecil, angka, dan tanda hubung saja.']);
         }
 
         if (in_array($attribute, ['name', 'title', 'slug_id', 'slug_en', 'block_type', 'position', 'person_name', 'quote', 'key'], true)) {
@@ -559,7 +597,7 @@ abstract class CmsResource extends Resource
         $records = $relatedModel->newQuery()->limit(500)->get();
 
         return Forms\Components\Select::make($statePath)
-            ->label(Str::headline($attribute))
+            ->label(static::fieldLabel($attribute))
             ->options($records->mapWithKeys(fn (Model $record): array => [
                 $record->getKey() => static::relatedRecordLabel($record),
             ])->all())
@@ -645,9 +683,9 @@ abstract class CmsResource extends Resource
     protected static function statusOptions(): array
     {
         return [
-            'draft' => 'Draft',
-            'published' => 'Published',
-            'archived' => 'Archived',
+            'draft' => 'Draf',
+            'published' => 'Terbit',
+            'archived' => 'Arsip',
             'new' => 'New',
             'pending' => 'Pending',
             'confirmed' => 'Confirmed',

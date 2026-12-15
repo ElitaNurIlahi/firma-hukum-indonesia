@@ -2,24 +2,30 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Resources\AnalysisSeriesResource\Pages\CreateAnalysisSeries;
 use App\Filament\Resources\AvailabilityExceptionResource\Pages\CreateAvailabilityException;
 use App\Filament\Resources\AvailabilityRuleResource\Pages\CreateAvailabilityRule;
 use App\Filament\Resources\AwardResource\Pages\CreateAward;
 use App\Filament\Resources\CaseStudyResource\Pages\CreateCaseStudy;
 use App\Filament\Resources\CategoryResource\Pages\CreateCategory;
 use App\Filament\Resources\ClientResource\Pages\CreateClient;
+use App\Filament\Resources\ClinicCategoryResource\Pages\CreateClinicCategory;
 use App\Filament\Resources\ContactMessageResource\Pages\CreateContactMessage;
+use App\Filament\Resources\CourseResource\Pages\CreateCourse;
+use App\Filament\Resources\EventResource\Pages\CreateEvent;
 use App\Filament\Resources\HomeSectionResource\Pages\CreateHomeSection;
 use App\Filament\Resources\InsightResource\Pages\CreateInsight;
 use App\Filament\Resources\InsightResource\Pages\EditInsight;
 use App\Filament\Resources\InsightResource\Pages\ListInsights;
 use App\Filament\Resources\JobResource\Pages\CreateJob;
 use App\Filament\Resources\LawyerResource\Pages\CreateLawyer;
+use App\Filament\Resources\LegalDocumentResource\Pages\CreateLegalDocument;
 use App\Filament\Resources\NavigationItemResource\Pages\CreateNavigationItem;
 use App\Filament\Resources\OfficeResource\Pages\CreateOffice;
 use App\Filament\Resources\PageResource\Pages\CreatePage;
 use App\Filament\Resources\PracticeAreaResource\Pages\CreatePracticeArea;
 use App\Filament\Resources\RedirectResource\Pages\CreateRedirect;
+use App\Filament\Resources\RegulatoryUpdateResource\Pages\CreateRegulatoryUpdate;
 use App\Filament\Resources\SeoMetadataResource\Pages\CreateSeoMetadata;
 use App\Filament\Resources\SeoMetadataResource\Pages\ListSeoMetadata;
 use App\Filament\Resources\SiteSettingResource\Pages\CreateSiteSetting;
@@ -87,6 +93,12 @@ class CmsResourceFormsTest extends TestCase
             'availability rule' => [CreateAvailabilityRule::class, ['weekday' => 1, 'starts_at' => '09:00', 'ends_at' => '17:00']],
             'availability exception' => [CreateAvailabilityException::class, ['exception_date' => '2027-01-01']],
             'contact message' => [CreateContactMessage::class, ['name' => 'Nama', 'email' => 'a@example.test', 'message' => 'Halo', 'status' => 'new']],
+            'legal document' => [CreateLegalDocument::class, ['collection' => 'regulations', 'number' => 'UU 1/2026', 'slug' => 'uu-1-2026', 'title' => $both('Judul'), 'type' => $both('Undang-Undang'), 'legal_status' => $both('Berlaku'), 'summary' => $both('Ringkasan'), 'year' => 2026, 'issued_at' => '2026-01-02', 'status' => 'published']],
+            'regulatory update' => [CreateRegulatoryUpdate::class, ['title' => $both('Judul'), 'area' => $both('Pajak'), 'impact' => 'high', 'status' => 'published']],
+            'clinic category' => [CreateClinicCategory::class, ['name' => $both('Nama'), 'slug' => 'nama']],
+            'event' => [CreateEvent::class, ['title' => $both('Judul'), 'format' => $both('Seminar'), 'starts_at' => '2027-01-01 09:00', 'status' => 'published']],
+            'course' => [CreateCourse::class, ['title' => $both('Judul'), 'topic' => $both('Pajak'), 'level' => $both('Dasar'), 'status' => 'published']],
+            'analysis series' => [CreateAnalysisSeries::class, ['title' => $both('Judul'), 'summary' => $both('Ringkasan'), 'status' => 'published']],
             'user' => [CreateUser::class, ['name' => 'Nama', 'email' => 'b@example.test', 'password' => 'rahasia-sekali', 'roles' => ['Editor']]],
         ];
     }

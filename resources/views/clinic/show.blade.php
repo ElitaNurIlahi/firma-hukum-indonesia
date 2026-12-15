@@ -1,14 +1,13 @@
 @extends('layouts.site')
 
 @use('App\Support\PortalContent')
-@use('Illuminate\Support\Carbon')
 
 @section('title', $question['title'])
 @section('description', $question['excerpt'])
 
 @php
-    $bodyText = collect($question['body'])->flatten()->implode(' ');
-    $minutes = PortalContent::readingMinutes($question['title'].' '.$bodyText);
+    $article = PortalContent::article($question['content']);
+    $minutes = PortalContent::readingMinutes($article['html']);
 @endphp
 
 @section('content')
@@ -21,10 +20,10 @@
             <div class="mt-12 grid-editorial gap-y-8">
                 <div class="col-span-12 lg:col-span-9">
                     <p class="flex flex-wrap items-center gap-4 text-xs">
-                        <a href="{{ route('clinic.index', ['category' => $question['category']]) }}" class="meta uppercase tracking-[0.1em] text-crimson">{{ $categories[$question['category']] }}</a>
-                        <span class="meta text-muted">{{ Carbon::parse($question['date'])->translatedFormat('j F Y') }}</span>
+                        <a href="{{ route('clinic.index', ['category' => $question['category']]) }}" class="meta uppercase tracking-[0.1em] text-crimson">{{ $question['category_label'] }}</a>
+                        <span class="meta text-muted">{{ $question['date']->translatedFormat('j F Y') }}</span>
                         <span class="meta text-muted">{{ __('portal.article.minutes', ['count' => $minutes]) }}</span>
-                        <x-sample-badge class="text-muted" />
+                        @if ($question['sample']) <x-sample-badge class="text-muted" /> @endif
                     </p>
                     <h1 class="headline mt-6">{{ $question['title'] }}</h1>
                     <p class="lede mt-8 max-w-3xl text-muted">{{ $question['excerpt'] }}</p>
@@ -39,17 +38,19 @@
                 <div class="grid gap-10 lg:sticky lg:top-[calc(var(--spacing-header)+2.5rem)]">
                     <div>
                         <p class="field-label">{{ __('portal.clinic.answered_by') }}</p>
-                        <p class="mt-2 font-medium">{{ $brandName ?? config('app.name') }}</p>
+                        <p class="mt-2 font-medium">{{ __('portal.meta.brand') }}</p>
                     </div>
 
+                    @if ($article['headings'] !== [])
                     <nav aria-label="{{ __('portal.article.contents') }}" class="hidden lg:block">
                         <p class="field-label">{{ __('portal.article.contents') }}</p>
                         <ol class="mt-3 grid gap-2 text-sm">
-                            @foreach ($question['body'] as [$heading])
-                                <li><a href="#bagian-{{ $loop->iteration }}" class="link-slide text-muted hover:text-ink">{{ $heading }}</a></li>
+                            @foreach ($article['headings'] as $id => $heading)
+                                <li><a href="#{{ $id }}" class="link-slide text-muted hover:text-ink">{{ $heading }}</a></li>
                             @endforeach
                         </ol>
                     </nav>
+                    @endif
 
                     @include('partials.article-meta', ['shareTitle' => $question['title']])
                 </div>
@@ -57,18 +58,10 @@
 
             {{-- Body --}}
             <div class="col-span-12 lg:col-span-7 lg:col-start-5">
-                <div class="prose-edit">
-                    @foreach ($question['body'] as [$heading, $paragraph])
-                        @unless ($loop->first)
-                            <h2 id="bagian-{{ $loop->iteration }}">{{ $heading }}</h2>
-                        @else
-                            <h2 id="bagian-{{ $loop->iteration }}" class="!mt-0">{{ $heading }}</h2>
-                        @endunless
-                        <p>{{ $paragraph }}</p>
-                    @endforeach
-                </div>
+                <div class="prose-edit">{!! $article['html'] !!}</div>
 
                 {{-- Legal basis --}}
+                @if ($question['basis'] !== [] || $document)
                 <section class="mt-16 border-t-2 border-ink pt-6" aria-labelledby="basis-title">
                     <h2 id="basis-title" class="field-label">{{ __('portal.clinic.legal_basis') }}</h2>
                     <ul class="mt-4">
@@ -83,6 +76,7 @@
                         </button>
                     @endif
                 </section>
+                @endif
 
                 <p class="mt-12 border-l-2 border-crimson pl-5 text-sm leading-relaxed text-muted">{{ __('portal.clinic.disclaimer') }}</p>
             </div>
@@ -99,7 +93,7 @@
                     @foreach ($related as $item)
                         <li class="bg-paper" data-stagger-item>
                             <a href="{{ route('clinic.show', ['slug' => $item['slug']]) }}" class="group flex h-full flex-col justify-between gap-10 p-7 transition-colors hover:bg-alabaster">
-                                <span class="meta text-[0.65rem] uppercase tracking-[0.1em] text-crimson">{{ $categories[$item['category']] }}</span>
+                                <span class="meta text-[0.65rem] uppercase tracking-[0.1em] text-crimson">{{ $item['category_label'] }}</span>
                                 <span class="flex items-start gap-3">
                                     <span class="flex-1 font-display text-xl leading-tight"><span class="link-slide">{{ $item['title'] }}</span></span>
                                     <x-glyph name="arrow-ne" :size="14" class="arrow-diagonal mt-2" />

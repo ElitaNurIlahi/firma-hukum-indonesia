@@ -18,9 +18,9 @@ class LawyerResource extends CmsResource
 
     protected static array $tableFields = ['name', 'position', 'status', 'accepts_direct_booking'];
 
-    protected static array $selectOptions = ['status' => ['archived' => 'Archived', 'published' => 'Published', 'draft' => 'Draft']];
+    protected static array $selectOptions = ['status' => ['archived' => 'Arsip', 'published' => 'Terbit', 'draft' => 'Draf']];
 
-    protected static array $mediaCollections = [];
+    protected static array $mediaCollections = ['photo' => 'public'];
 
     protected static array $manyToManyFields = [];
 

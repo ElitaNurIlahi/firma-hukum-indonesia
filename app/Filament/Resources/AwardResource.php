@@ -18,7 +18,7 @@ class AwardResource extends CmsResource
 
     protected static array $tableFields = ['name', 'issuer', 'award_year', 'status'];
 
-    protected static array $selectOptions = ['status' => ['archived' => 'Archived', 'published' => 'Published', 'draft' => 'Draft']];
+    protected static array $selectOptions = ['status' => ['archived' => 'Arsip', 'published' => 'Terbit', 'draft' => 'Draf']];
 
     protected static array $mediaCollections = [];
 

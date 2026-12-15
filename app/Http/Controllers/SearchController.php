@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Insight;
 use App\Models\Lawyer;
+use App\Models\Page;
 use App\Models\PracticeArea;
 use App\Support\PortalContent;
 use Illuminate\Http\JsonResponse;
@@ -138,15 +139,15 @@ class SearchController extends Controller
             'title' => $item['title'],
             'excerpt' => $item['area'],
             'meta' => __('portal.impact.label').': '.__('portal.impact.'.$item['impact']),
-            'url' => route('research', ['doc' => $item['related']]),
-            'doc' => $item['related'],
+            'url' => $item['document'] ? route('research', ['doc' => $item['document']['slug']]) : route('home').'#intelijen',
+            'doc' => $item['document']['slug'] ?? null,
         ]);
 
         $clinic = PortalContent::clinic()->map(fn (array $item): array => [
             'type' => 'clinic',
             'title' => $item['title'],
             'excerpt' => $item['excerpt'],
-            'meta' => PortalContent::clinicCategories()[$item['category']],
+            'meta' => $item['category_label'],
             'url' => route('clinic.show', ['slug' => $item['slug']]),
         ]);
 
@@ -174,6 +175,14 @@ class SearchController extends Controller
             'url' => route('home').'#acara',
         ]);
 
+        $pages = Page::published()->get()->toBase()->map(fn (Page $page): array => [
+            'type' => 'page',
+            'title' => (string) $page->title,
+            'excerpt' => Str::limit(strip_tags((string) $page->excerpt), 160),
+            'meta' => '',
+            'url' => route('pages.show', ['slug' => $page->localizedSlug()]),
+        ]);
+
         return collect()
             ->concat($documents)
             ->concat($clinic)
@@ -184,6 +193,7 @@ class SearchController extends Controller
             ->concat($lawyers)
             ->concat($events)
             ->concat($courses)
+            ->concat($pages)
             ->values();
     }
 }

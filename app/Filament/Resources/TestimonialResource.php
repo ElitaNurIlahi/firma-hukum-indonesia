@@ -20,7 +20,7 @@ class TestimonialResource extends CmsResource
 
     protected static array $tableFields = ['person_name', 'client_id', 'consent_at', 'status', 'sort_order'];
 
-    protected static array $selectOptions = ['status' => ['archived' => 'Archived', 'published' => 'Published', 'draft' => 'Draft']];
+    protected static array $selectOptions = ['status' => ['archived' => 'Arsip', 'published' => 'Terbit', 'draft' => 'Draf']];
 
     protected static array $mediaCollections = [];
 

@@ -112,7 +112,7 @@
             <div class="mt-24" x-data="tabs('regulations')">
                 <div class="flex flex-wrap items-end justify-between gap-6">
                     <div>
-                        <h3 class="title flex items-center gap-3">{{ __('portal.home.database_title') }} <x-sample-badge class="text-muted" /></h3>
+                        <h3 class="title flex items-center gap-3">{{ __('portal.home.database_title') }} @if ($documents->contains('sample', true)) <x-sample-badge class="text-muted" /> @endif</h3>
                         <p class="mt-3 max-w-lg text-muted">{{ __('portal.home.database_copy') }}</p>
                     </div>
                     <a href="{{ route('research') }}" class="group flex items-center gap-3 text-sm font-semibold">
@@ -192,25 +192,26 @@
                 </div>
 
                 <div id="intelijen" class="col-span-12 lg:col-span-6 lg:col-start-7">
-                    <h3 class="title flex flex-wrap items-center gap-3">{{ __('portal.home.intel_title') }} <span class="badge-pro text-crimson [border-color:currentColor]">PRO</span> <x-sample-badge class="text-muted" /></h3>
+                    <h3 class="title flex flex-wrap items-center gap-3">{{ __('portal.home.intel_title') }} <span class="badge-pro text-crimson [border-color:currentColor]">PRO</span> @if ($intelligence->contains('sample', true)) <x-sample-badge class="text-muted" /> @endif</h3>
                     <p class="mt-3 text-muted">{{ __('portal.home.intel_copy') }}</p>
                     <span class="hairline mt-8" data-hairline></span>
                     <ul data-stagger>
-                        @foreach ($intelligence as $item)
-                            @php $related = PortalContent::document($item['related']); @endphp
+                        @forelse ($intelligence as $item)
                             <li class="row-edit" data-stagger-item>
-                                <button type="button" x-on:click="$store.ui.openDrawer(@js(PortalContent::preview($related)))" class="group block w-full py-6 text-left">
+                                <button type="button" @if ($item['document']) x-on:click="$store.ui.openDrawer(@js(PortalContent::preview($item['document'])))" x-data @else disabled @endif class="group block w-full py-6 text-left">
                                     <span class="flex flex-wrap items-center justify-between gap-3">
                                         <x-impact :level="$item['impact']" />
                                         <span class="meta text-[0.65rem] uppercase tracking-[0.1em] text-muted">{{ $item['area'] }}</span>
                                     </span>
                                     <span class="mt-3 flex items-start gap-4">
-                                        <span class="flex-1 text-[1.05rem] font-medium leading-snug"><span class="link-slide">{{ $item['title'] }}</span></span>
-                                        <x-glyph name="arrow-ne" :size="14" class="arrow-diagonal mt-1.5" />
+                                        <span class="flex-1 text-[1.05rem] font-medium leading-snug"><span @class(['link-slide' => $item['document']])>{{ $item['title'] }}</span></span>
+                                        @if ($item['document']) <x-glyph name="arrow-ne" :size="14" class="arrow-diagonal mt-1.5" /> @endif
                                     </span>
                                 </button>
                             </li>
-                        @endforeach
+                        @empty
+                            <li class="py-8 text-sm text-muted">{{ __('portal.home.intel_empty') }}</li>
+                        @endforelse
                     </ul>
                 </div>
             </div>
@@ -309,10 +310,14 @@
                     <article class="group col-span-12 lg:col-span-7">
                         <a href="{{ route('insights.show', ['slug' => app()->getLocale() === 'en' ? $lead->slug_en : $lead->slug_id]) }}" class="block">
                             <div class="cover-type aspect-[16/10] overflow-hidden" data-clip>
+                                @if ($cover = $lead->getFirstMediaUrl('cover'))
+                                    <img src="{{ $cover }}" alt="" class="absolute inset-0 size-full object-cover">
+                                @else
                                 <div class="absolute inset-0 flex flex-col justify-between p-8" data-clip-inner>
                                     <span class="meta text-xs text-brass">{{ $lead->category?->name ?? __('portal.pillars.insights.items.news.0') }}</span>
                                     <span class="font-display text-[clamp(5rem,12vw,10rem)] leading-none text-paper/15">§</span>
                                 </div>
+                                @endif
                             </div>
                             <p class="meta mt-6 text-xs text-muted">{{ $lead->published_at->translatedFormat('j F Y') }}</p>
                             <h3 class="title mt-3"><span class="link-slide">{{ $lead->title }}</span></h3>
@@ -343,20 +348,22 @@
             {{-- Legal clinic --}}
             <div class="mt-28 grid-editorial gap-y-10">
                 <div class="col-span-12 lg:col-span-4">
-                    <h3 class="title flex items-center gap-3">{{ __('portal.home.clinic_title') }} <x-sample-badge class="text-muted" /></h3>
+                    <h3 class="title flex items-center gap-3">{{ __('portal.home.clinic_title') }} @if ($clinicQuestions->contains('sample', true)) <x-sample-badge class="text-muted" /> @endif</h3>
                     <p class="mt-3 text-muted">{{ __('portal.home.clinic_copy') }}</p>
                     <div class="mt-8 flex flex-wrap gap-2">
                         @foreach (array_slice($clinicCategories, 0, 8, true) as $slug => $label)
                             <a href="{{ route('clinic.index', ['category' => $slug]) }}" class="chip">{{ $label }}</a>
                         @endforeach
-                        <a href="{{ route('clinic.index') }}" class="chip border-ink">+{{ count($clinicCategories) - 8 }}</a>
+                        @if (count($clinicCategories) > 8)
+                            <a href="{{ route('clinic.index') }}" class="chip border-ink">+{{ count($clinicCategories) - 8 }}</a>
+                        @endif
                     </div>
                 </div>
                 <ul class="col-span-12 lg:col-span-7 lg:col-start-6" data-stagger>
                     @foreach ($clinicQuestions as $question)
                         <li class="row-edit first:border-t first:border-line" data-stagger-item>
                             <a href="{{ route('clinic.show', ['slug' => $question['slug']]) }}" class="group grid grid-cols-12 gap-4 py-6">
-                                <span class="meta col-span-12 text-[0.65rem] uppercase tracking-[0.1em] text-crimson sm:col-span-3">{{ $clinicCategories[$question['category']] }}</span>
+                                <span class="meta col-span-12 text-[0.65rem] uppercase tracking-[0.1em] text-crimson sm:col-span-3">{{ $question['category_label'] }}</span>
                                 <span class="col-span-11 sm:col-span-8">
                                     <span class="block text-[1.05rem] font-medium leading-snug"><span class="link-slide">{{ $question['title'] }}</span></span>
                                     <span class="mt-2 block text-sm leading-relaxed text-muted">{{ $question['excerpt'] }}</span>
@@ -416,10 +423,10 @@
             <div class="mt-16 grid-editorial gap-y-16">
                 {{-- Events --}}
                 <div class="col-span-12 lg:col-span-6">
-                    <h3 class="title flex items-center gap-3">{{ __('portal.home.events_title') }} <x-sample-badge class="text-muted" /></h3>
+                    <h3 class="title flex items-center gap-3">{{ __('portal.home.events_title') }} @if ($events->contains('sample', true)) <x-sample-badge class="text-muted" /> @endif</h3>
                     <span class="hairline mt-8" data-hairline></span>
                     <ul data-stagger>
-                        @foreach ($events as $event)
+                        @forelse ($events as $event)
                             <li class="row-edit flex items-center gap-6 py-6" data-stagger-item>
                                 <span class="w-16 shrink-0 text-center">
                                     <span class="block font-display text-3xl leading-none">{{ $event['date']->format('d') }}</span>
@@ -428,25 +435,36 @@
                                 <span class="flex-1">
                                     <span class="meta block text-[0.65rem] uppercase tracking-[0.1em] text-crimson">{{ $event['format'] }}</span>
                                     <span class="mt-1 block font-medium leading-snug">{{ $event['title'] }}</span>
+                                    <span class="meta mt-1 block text-xs text-muted">{{ $event['date']->format('H.i') }} WIB {{ $event['location'] ? '· '.$event['location'] : '' }}</span>
                                 </span>
+                                @if ($event['url'])
+                                    <a href="{{ $event['url'] }}" target="_blank" rel="noopener noreferrer" class="link-slide shrink-0 text-sm font-semibold">{{ __('portal.home.register') }}</a>
+                                @endif
                             </li>
-                        @endforeach
+                        @empty
+                            <li class="py-8 text-sm text-muted">{{ __('portal.home.events_empty') }}</li>
+                        @endforelse
                     </ul>
                 </div>
 
                 {{-- Online courses --}}
                 <div id="kelas" class="col-span-12 lg:col-span-5 lg:col-start-8">
-                    <h3 class="title flex items-center gap-3">{{ __('portal.home.courses_title') }} <x-sample-badge class="text-muted" /></h3>
+                    <h3 class="title flex items-center gap-3">{{ __('portal.home.courses_title') }} @if ($courses->contains('sample', true)) <x-sample-badge class="text-muted" /> @endif</h3>
                     <ul class="mt-8 grid gap-4" data-stagger>
-                        @foreach ($courses as $course)
+                        @forelse ($courses as $course)
                             <li class="card-edit p-6" data-stagger-item>
                                 <div class="flex items-center justify-between text-xs">
                                     <span class="meta uppercase tracking-[0.1em] text-muted">{{ $course['topic'] }}</span>
                                     <span class="meta text-muted">{{ __('portal.home.modules', ['count' => $course['modules']]) }} · {{ $course['level'] }}</span>
                                 </div>
                                 <p class="mt-4 font-display text-xl leading-tight">{{ $course['title'] }}</p>
+                                @if ($course['url'])
+                                    <a href="{{ $course['url'] }}" target="_blank" rel="noopener noreferrer" class="link-slide mt-4 inline-block text-sm font-semibold">{{ __('portal.home.register') }}</a>
+                                @endif
                             </li>
-                        @endforeach
+                        @empty
+                            <li class="text-sm text-muted">{{ __('portal.home.courses_empty') }}</li>
+                        @endforelse
                     </ul>
                 </div>
             </div>
@@ -495,7 +513,11 @@
                                     $initials = collect(explode(' ', (string) $lawyer->name))->filter()->take(2)->map(fn ($part) => mb_substr($part, 0, 1))->implode('');
                                 @endphp
                                 <li class="card-edit group p-6" data-stagger-item>
-                                    <span class="grid size-14 place-items-center rounded-full bg-obsidian font-display text-xl text-paper">{{ $initials }}</span>
+                                    @if ($photo = $lawyer->getFirstMediaUrl('photo'))
+                                        <img src="{{ $photo }}" alt="" loading="lazy" class="size-20 rounded-full object-cover">
+                                    @else
+                                        <span class="grid size-14 place-items-center rounded-full bg-obsidian font-display text-xl text-paper">{{ $initials }}</span>
+                                    @endif
                                     <p class="mt-6 font-display text-xl leading-tight">{{ $lawyer->name }}</p>
                                     <p class="mt-1 text-sm text-muted">{{ $lawyer->position }}</p>
                                 </li>

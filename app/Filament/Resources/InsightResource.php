@@ -22,9 +22,9 @@ class InsightResource extends CmsResource
 
     protected static array $tableFields = ['title', 'category_id', 'author_id', 'status', 'is_featured'];
 
-    protected static array $selectOptions = ['status' => ['archived' => 'Archived', 'published' => 'Published', 'draft' => 'Draft']];
+    protected static array $selectOptions = ['status' => ['archived' => 'Arsip', 'published' => 'Terbit', 'draft' => 'Draf']];
 
-    protected static array $mediaCollections = [];
+    protected static array $mediaCollections = ['cover' => 'public'];
 
     protected static array $manyToManyFields = ['tags', 'practiceAreas', 'lawyers'];
 

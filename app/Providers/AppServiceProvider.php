@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\NavigationItem;
 use App\Models\Office;
+use App\Models\Page;
 use App\Support\Navigation;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -41,13 +42,14 @@ class AppServiceProvider extends ServiceProvider
     private function sharedSiteData(): array
     {
         return [
-            'brandName' => config('app.name') === 'Laravel' ? 'Firma Hukum Indonesia' : config('app.name'),
+            'brandName' => __('portal.meta.brand'),
             'navPillars' => Navigation::pillars(),
             'office' => Office::query()
                 ->where('is_active', true)
                 ->orderByDesc('is_primary')
                 ->orderBy('sort_order')
                 ->first(),
+            'footerPages' => Page::published()->orderBy('published_at')->get(),
             'footerLinks' => NavigationItem::query()
                 ->where('placement', 'footer')
                 ->where('is_enabled', true)

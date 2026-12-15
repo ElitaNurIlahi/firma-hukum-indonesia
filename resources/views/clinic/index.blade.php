@@ -31,15 +31,15 @@
             <div class="col-span-12 lg:col-span-7">
                 <div class="flex items-center justify-between">
                     <p class="meta text-xs text-muted">{{ $questions->count() }} / {{ $category ? $categories[$category] : __('portal.clinic.all') }}</p>
-                    <x-sample-badge class="text-muted" />
+                    @if ($questions->contains('sample', true)) <x-sample-badge class="text-muted" /> @endif
                 </div>
                 <ul class="mt-4 border-t border-line" data-stagger>
                     @forelse ($questions as $question)
                         <li class="row-edit" data-stagger-item>
                             <a href="{{ route('clinic.show', ['slug' => $question['slug']]) }}" class="group block py-8">
                                 <span class="flex items-center gap-4 text-xs">
-                                    <span class="meta uppercase tracking-[0.1em] text-crimson">{{ $categories[$question['category']] }}</span>
-                                    <span class="meta text-muted">{{ \Illuminate\Support\Carbon::parse($question['date'])->translatedFormat('j M Y') }}</span>
+                                    <span class="meta uppercase tracking-[0.1em] text-crimson">{{ $question['category_label'] }}</span>
+                                    <span class="meta text-muted">{{ $question['date']->translatedFormat('j M Y') }}</span>
                                 </span>
                                 <span class="mt-3 flex items-start gap-4">
                                     <span class="flex-1 font-display text-[1.45rem] leading-[1.3] tracking-[-0.01em]"><span class="link-slide">{{ $question['title'] }}</span></span>

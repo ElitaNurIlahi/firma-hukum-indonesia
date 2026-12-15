@@ -69,4 +69,9 @@ class Lawyer extends Model implements HasMedia
     {
         return $this->hasMany(AvailabilityException::class);
     }
+
+    public function registerMediaCollections(): void
+    {
+        $this->addMediaCollection('photo')->useDisk('public')->singleFile();
+    }
 }
