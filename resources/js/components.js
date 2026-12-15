@@ -102,7 +102,7 @@ export function registerComponents(Alpine) {
         },
 
         get emptyText() {
-            return emptyTemplate.replace(':q', this.query.trim());
+            return emptyTemplate.replace(':q', () => this.query.trim());
         },
 
         setScope(scope) {
@@ -118,14 +118,16 @@ export function registerComponents(Alpine) {
             if (!query) {
                 this.results = [];
                 this.searched = false;
+                this.loading = false;
                 return;
             }
 
-            this.controller = new AbortController();
+            const controller = new AbortController();
+            this.controller = controller;
             this.loading = true;
 
             try {
-                this.results = await fetchResults(query, this.scope, this.controller.signal);
+                this.results = await fetchResults(query, this.scope, controller.signal);
                 this.active = 0;
                 this.searched = true;
             } catch (error) {
@@ -134,7 +136,8 @@ export function registerComponents(Alpine) {
                     this.searched = true;
                 }
             } finally {
-                this.loading = false;
+                // An aborted search must not hide the spinner of the one that replaced it.
+                if (this.controller === controller) this.loading = false;
             }
         },
 
@@ -233,7 +236,7 @@ export function registerComponents(Alpine) {
             if (!window.matchMedia('(min-width: 1024px)').matches) {
                 this.$nextTick(() => {
                     window.lenis
-                        ? window.lenis.scrollTo(this.$refs.reader, { offset: -80 })
+                        ? window.lenis.scrollTo(this.$refs.reader)
                         : this.$refs.reader.scrollIntoView({ behavior: 'smooth' });
                 });
             }

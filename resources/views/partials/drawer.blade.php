@@ -38,9 +38,9 @@
                 </div>
 
                 <div class="flex-1 overflow-y-auto overscroll-contain px-6 py-10 sm:px-10">
-                    <p class="mono text-xs text-muted" x-text="$store.ui.drawerItem.kicker"></p>
-                    <p class="mono mt-6 text-sm text-crimson" x-text="$store.ui.drawerItem.number"></p>
-                    <h2 id="drawer-title" class="title-serif mt-3" x-text="$store.ui.drawerItem.title"></h2>
+                    <p class="meta text-xs text-muted" x-text="$store.ui.drawerItem.kicker"></p>
+                    <p class="meta mt-6 text-sm text-crimson" x-text="$store.ui.drawerItem.number"></p>
+                    <h2 id="drawer-title" class="title mt-3" x-text="$store.ui.drawerItem.title"></h2>
 
                     <dl class="mt-8 grid grid-cols-2 border-y border-line text-sm">
                         <div class="border-r border-line py-4 pr-4">
@@ -49,7 +49,7 @@
                         </div>
                         <div class="py-4 pl-4">
                             <dt class="field-label">{{ __('portal.research.issued') }}</dt>
-                            <dd class="mono mt-1" x-text="$store.ui.drawerItem.issued"></dd>
+                            <dd class="meta mt-1" x-text="$store.ui.drawerItem.issued"></dd>
                         </div>
                     </dl>
 

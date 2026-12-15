@@ -26,6 +26,8 @@ class TestimonialResource extends CmsResource
 
     protected static array $manyToManyFields = [];
 
+    protected static array $requiredFields = ['quote'];
+
     protected static function extraTableActions(): array
     {
         return array_merge(parent::extraTableActions(), [

@@ -34,7 +34,7 @@ class SearchController extends Controller
 
     public function __invoke(Request $request): JsonResponse
     {
-        $query = Str::limit(trim((string) $request->query('q', '')), 200, '');
+        $query = Str::limit(trim($this->queryText($request, 'q')), 200, '');
         $scope = in_array($request->query('scope'), self::SCOPES, true) ? $request->query('scope') : 'all';
         $terms = $this->terms($query);
 

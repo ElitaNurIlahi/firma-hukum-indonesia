@@ -18,7 +18,7 @@ return [
     ],
 
     'header' => [
-        'search' => 'Cari peraturan, analisis, klinikâ€¦',
+        'search' => 'Cari peraturan, analisis, klinik…',
         'search_short' => 'Cari',
         'menu' => 'Menu',
         'close' => 'Tutup',
@@ -41,7 +41,7 @@ return [
         ],
         'solutions' => [
             'label' => 'Solusi & Layanan',
-            'summary' => 'Dari kepatuhan sampai perizinanâ€”layanan korporat yang dirancang untuk keputusan bisnis.',
+            'summary' => 'Dari kepatuhan sampai perizinan—layanan korporat yang dirancang untuk keputusan bisnis.',
             'items' => [
                 'compliance' => ['Kepatuhan Regulasi', 'Pemetaan dan pemantauan kewajiban kepatuhan perusahaan.'],
                 'documents' => ['Manajemen Dokumen', 'Satu tempat aman untuk dokumen korporat.'],
@@ -92,15 +92,15 @@ return [
     ],
 
     'home' => [
-        'hero_eyebrow' => 'Riset hukum Â· Intelijen regulasi Â· Pendampingan bisnis',
+        'hero_eyebrow' => 'Riset hukum · Intelijen regulasi · Pendampingan bisnis',
         'hero_lines' => ['Hukum yang jernih', 'untuk keputusan', 'yang menentukan.'],
-        'hero_copy' => 'Telusuri peraturan dan putusan, pantau perubahan regulasi, lalu bicarakan langkah berikutnya dengan praktisiâ€”semuanya dalam satu tempat.',
+        'hero_copy' => 'Telusuri peraturan dan putusan, pantau perubahan regulasi, lalu bicarakan langkah berikutnya dengan praktisi—semuanya dalam satu tempat.',
         'hero_cta' => 'Mulai riset',
         'hero_secondary' => 'Konsultasi dengan advokat',
         'hero_scroll' => 'Gulir',
         'ticker_label' => 'Peraturan terbaru',
 
-        'research_eyebrow' => '01 â€” Riset & Intelijen',
+        'research_eyebrow' => '01 — Riset & Intelijen',
         'research_title' => 'Riset yang dimulai dari pertanyaan, bukan kata kunci.',
         'research_copy' => 'Tulis pertanyaan seperti Anda bertanya pada rekan kerja. Asisten riset menelusuri pusat data dan menunjukkan sumber yang relevan.',
         'assistant_label' => 'Asisten Riset AI',
@@ -118,12 +118,12 @@ return [
         'intel_title' => 'Intelijen Regulasi',
         'intel_copy' => 'Rancangan dan arah kebijakan yang perlu Anda pantau, diberi skala dampak agar mudah diprioritaskan.',
 
-        'solutions_eyebrow' => '02 â€” Solusi & Layanan',
+        'solutions_eyebrow' => '02 — Solusi & Layanan',
         'solutions_title' => 'Layanan korporat yang dirancang di sekitar keputusan bisnis.',
         'practice_title' => 'Area praktik',
         'practice_empty' => 'Area praktik akan tampil di sini setelah dipublikasikan melalui CMS.',
 
-        'insights_eyebrow' => '03 â€” Wawasan Hukum',
+        'insights_eyebrow' => '03 — Wawasan Hukum',
         'insights_title' => 'Membaca hukum dengan tenang.',
         'insights_empty' => 'Wawasan akan tampil di sini setelah dipublikasikan melalui CMS.',
         'channels' => ['Utama', 'Terbaru', 'Kolom', 'Foto', 'Jeda', 'Tajuk', 'Profil', 'Isu Hangat', 'Kabar Kampus', 'Surat Pembaca', 'Pojok Mitra'],
@@ -132,7 +132,7 @@ return [
         'clinic_all' => 'Semua pertanyaan',
         'library_title' => 'Indeks wawasan',
 
-        'firm_eyebrow' => '04 â€” Acara, Edukasi & Firma',
+        'firm_eyebrow' => '04 — Acara, Edukasi & Firma',
         'firm_title' => 'Belajar, bertemu, dan berbagi praktik terbaik.',
         'events_title' => 'Acara & Pelatihan',
         'courses_title' => 'Kelas Daring',
@@ -178,7 +178,7 @@ return [
         'source' => 'Sumber resmi',
         'assistant_title' => 'Asisten riset',
         'assistant_intro' => 'Tanyakan apa saja tentang dokumen di pusat data.',
-        'assistant_working' => 'Menelusuri pusat dataâ€¦',
+        'assistant_working' => 'Menelusuri pusat data…',
         'assistant_answer' => 'Berikut dokumen yang paling relevan dengan pertanyaan Anda:',
         'assistant_none' => 'Belum ada dokumen yang cocok. Coba kata lain, atau ajukan pertanyaan ke Klinik Hukum.',
         'assistant_notice' => 'Pratinjau: asisten saat ini menelusuri dan menautkan sumber, belum menyusun jawaban. Bukan nasihat hukum.',
@@ -222,7 +222,7 @@ return [
 
     'search' => [
         'title' => 'Pencarian',
-        'placeholder' => 'Ketik untuk mencariâ€¦',
+        'placeholder' => 'Ketik untuk mencari…',
         'hint' => 'Tekan',
         'hint_suffix' => 'untuk membuka dari mana saja',
         'empty' => 'Tidak ada hasil untuk ":q".',

@@ -18,7 +18,7 @@ return [
     ],
 
     'header' => [
-        'search' => 'Search regulations, analysis, clinicâ€¦',
+        'search' => 'Search regulations, analysis, clinic…',
         'search_short' => 'Search',
         'menu' => 'Menu',
         'close' => 'Close',
@@ -41,7 +41,7 @@ return [
         ],
         'solutions' => [
             'label' => 'Solutions & Services',
-            'summary' => 'From compliance to licensingâ€”corporate services designed around business decisions.',
+            'summary' => 'From compliance to licensing—corporate services designed around business decisions.',
             'items' => [
                 'compliance' => ['Regulatory Compliance', 'Mapping and monitoring of corporate obligations.'],
                 'documents' => ['Document Management', 'One secure place for corporate documents.'],
@@ -92,15 +92,15 @@ return [
     ],
 
     'home' => [
-        'hero_eyebrow' => 'Legal research Â· Regulatory intelligence Â· Business counsel',
+        'hero_eyebrow' => 'Legal research · Regulatory intelligence · Business counsel',
         'hero_lines' => ['Legal clarity', 'for the decisions', 'that matter.'],
-        'hero_copy' => 'Search regulations and decisions, follow regulatory change, then talk through your next step with a practitionerâ€”all in one place.',
+        'hero_copy' => 'Search regulations and decisions, follow regulatory change, then talk through your next step with a practitioner—all in one place.',
         'hero_cta' => 'Start researching',
         'hero_secondary' => 'Consult an advocate',
         'hero_scroll' => 'Scroll',
         'ticker_label' => 'Latest regulations',
 
-        'research_eyebrow' => '01 â€” Research & Intelligence',
+        'research_eyebrow' => '01 — Research & Intelligence',
         'research_title' => 'Research that starts with a question, not a keyword.',
         'research_copy' => 'Write your question the way you would ask a colleague. The research assistant searches the database and surfaces the relevant sources.',
         'assistant_label' => 'AI Research Assistant',
@@ -118,12 +118,12 @@ return [
         'intel_title' => 'Regulatory Intelligence',
         'intel_copy' => 'Drafts and policy directions worth watching, each scored by impact so you can prioritise.',
 
-        'solutions_eyebrow' => '02 â€” Solutions & Services',
+        'solutions_eyebrow' => '02 — Solutions & Services',
         'solutions_title' => 'Corporate services designed around business decisions.',
         'practice_title' => 'Practice areas',
         'practice_empty' => 'Practice areas will appear here once they are published in the CMS.',
 
-        'insights_eyebrow' => '03 â€” Legal Insights',
+        'insights_eyebrow' => '03 — Legal Insights',
         'insights_title' => 'Reading the law, calmly.',
         'insights_empty' => 'Insights will appear here once they are published in the CMS.',
         'channels' => ['Headlines', 'Latest', 'Columns', 'Photo', 'Interlude', 'Editorial', 'Profiles', 'Hot Issues', 'Campus', 'Letters', 'Partner Corner'],
@@ -132,7 +132,7 @@ return [
         'clinic_all' => 'All questions',
         'library_title' => 'Insight index',
 
-        'firm_eyebrow' => '04 â€” Events, Learning & Firm',
+        'firm_eyebrow' => '04 — Events, Learning & Firm',
         'firm_title' => 'Learn, meet, and share good practice.',
         'events_title' => 'Events & Training',
         'courses_title' => 'Online Courses',
@@ -144,9 +144,9 @@ return [
         'awards_empty' => 'Awards are shown only once verified and published in the CMS.',
         'people_title' => 'Practice Leaders',
         'people_empty' => 'Practitioner profiles will appear once they are published in the CMS.',
-        'testimonials_title' => 'Partnership, in our clientsâ€™ words.',
+        'testimonials_title' => 'Partnership, in our clients’ words.',
 
-        'contact_eyebrow' => 'Letâ€™s talk',
+        'contact_eyebrow' => 'Let’s talk',
         'contact_title' => 'Tell us the situation. We will help clarify the next step.',
         'contact_empty' => 'Contact details will appear once an active office is added in the CMS.',
         'contact_cta' => 'Request a consultation',
@@ -178,7 +178,7 @@ return [
         'source' => 'Official source',
         'assistant_title' => 'Research assistant',
         'assistant_intro' => 'Ask anything about the documents in the database.',
-        'assistant_working' => 'Searching the databaseâ€¦',
+        'assistant_working' => 'Searching the database…',
         'assistant_answer' => 'These are the documents most relevant to your question:',
         'assistant_none' => 'No matching documents yet. Try different words, or ask the Legal Clinic.',
         'assistant_notice' => 'Preview: the assistant currently finds and links sources; it does not compose answers. Not legal advice.',
@@ -222,7 +222,7 @@ return [
 
     'search' => [
         'title' => 'Search',
-        'placeholder' => 'Type to searchâ€¦',
+        'placeholder' => 'Type to search…',
         'hint' => 'Press',
         'hint_suffix' => 'to open from anywhere',
         'empty' => 'No results for ":q".',

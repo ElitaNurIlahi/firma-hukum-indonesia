@@ -27,6 +27,10 @@ class BookingResource extends CmsResource
 
     protected static array $manyToManyFields = [];
 
+    protected static array $requiredFields = ['email'];
+
+    protected static array $fieldDefaults = ['timezone' => 'Asia/Jakarta'];
+
     protected static function extraHeaderActions(): array
     {
         return [

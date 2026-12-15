@@ -24,6 +24,8 @@ class CaseStudyResource extends CmsResource
 
     protected static array $manyToManyFields = [];
 
+    protected static array $fieldDefaults = ['is_anonymized' => true];
+
     public static function getPublicationPermission(): ?string
     {
         return 'publish_case_study';

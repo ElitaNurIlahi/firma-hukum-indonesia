@@ -30,7 +30,7 @@
             {{-- Questions --}}
             <div class="col-span-12 lg:col-span-7">
                 <div class="flex items-center justify-between">
-                    <p class="mono text-xs text-muted">{{ $questions->count() }} / {{ $category ? $categories[$category] : __('portal.clinic.all') }}</p>
+                    <p class="meta text-xs text-muted">{{ $questions->count() }} / {{ $category ? $categories[$category] : __('portal.clinic.all') }}</p>
                     <x-sample-badge class="text-muted" />
                 </div>
                 <ul class="mt-4 border-t border-line" data-stagger>
@@ -38,11 +38,11 @@
                         <li class="row-edit" data-stagger-item>
                             <a href="{{ route('clinic.show', ['slug' => $question['slug']]) }}" class="group block py-8">
                                 <span class="flex items-center gap-4 text-xs">
-                                    <span class="mono uppercase tracking-[0.1em] text-crimson">{{ $categories[$question['category']] }}</span>
-                                    <span class="mono text-muted">{{ \Illuminate\Support\Carbon::parse($question['date'])->translatedFormat('j M Y') }}</span>
+                                    <span class="meta uppercase tracking-[0.1em] text-crimson">{{ $categories[$question['category']] }}</span>
+                                    <span class="meta text-muted">{{ \Illuminate\Support\Carbon::parse($question['date'])->translatedFormat('j M Y') }}</span>
                                 </span>
                                 <span class="mt-3 flex items-start gap-4">
-                                    <span class="flex-1 font-serif text-[1.9rem] leading-[1.15] tracking-[-0.01em]"><span class="link-slide">{{ $question['title'] }}</span></span>
+                                    <span class="flex-1 font-display text-[1.45rem] leading-[1.3] tracking-[-0.01em]"><span class="link-slide">{{ $question['title'] }}</span></span>
                                     <x-glyph name="arrow-ne" class="arrow-diagonal mt-2" />
                                 </span>
                                 <span class="mt-3 block max-w-2xl leading-relaxed text-muted">{{ $question['excerpt'] }}</span>
@@ -55,9 +55,9 @@
             </div>
 
             {{-- Ask a question — stored as a consultation in the CMS --}}
-            <aside id="ajukan" class="col-span-12 scroll-mt-28 lg:col-span-4 lg:col-start-9">
+            <aside id="ajukan" class="col-span-12 lg:col-span-4 lg:col-start-9">
                 <div class="on-dark bg-obsidian p-8 text-paper lg:sticky lg:top-[calc(var(--spacing-header)+2rem)]">
-                    <h2 class="title-serif">{{ __('portal.clinic.ask_title') }}</h2>
+                    <h2 class="title">{{ __('portal.clinic.ask_title') }}</h2>
                     <p class="mt-3 text-sm leading-relaxed text-muted-dark">{{ __('portal.clinic.ask_copy') }}</p>
 
                     @if (session('clinic_sent'))
@@ -84,11 +84,12 @@
 
                         <label class="block">
                             <span class="field-label">{{ __('portal.clinic.category') }}</span>
-                            <select name="category" class="field cursor-pointer" required @error('category') aria-invalid="true" @enderror>
+                            <select name="category" class="field cursor-pointer" required @error('category') aria-invalid="true" aria-describedby="category-error" @enderror>
                                 @foreach ($categories as $slug => $label)
                                     <option value="{{ $slug }}" class="text-ink" @selected(old('category', $category) === $slug)>{{ $label }}</option>
                                 @endforeach
                             </select>
+                            @error('category') <span id="category-error" class="mt-1 block text-xs text-brass-soft">{{ $message }}</span> @enderror
                         </label>
 
                         <label class="block">

@@ -28,6 +28,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->font('Plus Jakarta Sans')
             ->colors([
                 'primary' => Color::Amber,
             ])

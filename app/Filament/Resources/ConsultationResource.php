@@ -27,6 +27,8 @@ class ConsultationResource extends CmsResource
 
     protected static array $manyToManyFields = [];
 
+    protected static array $requiredFields = ['email', 'case_summary'];
+
     protected static function extraHeaderActions(): array
     {
         return [

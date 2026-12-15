@@ -18,7 +18,7 @@
     @endforeach
 
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=instrument-serif:400,400i|plus-jakarta-sans:400,500,600,700|jetbrains-mono:400,500,600&display=swap">
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,500i,600,700&display=swap">
 
     <script>
         (() => {
@@ -40,7 +40,7 @@
 <body class="min-h-svh" data-search-url="{{ route('search') }}" data-locale="{{ $locale }}">
     <div class="preloader" aria-hidden="true">
         <div class="grid justify-items-center gap-5">
-            <span class="mono text-[0.68rem] uppercase tracking-[0.3em] text-white/60">{{ $brandName }}</span>
+            <span class="meta text-[0.68rem] uppercase tracking-[0.3em] text-white/60">{{ $brandName }}</span>
             <span class="preloader-line"></span>
         </div>
     </div>

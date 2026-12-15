@@ -23,10 +23,10 @@
             <div class="mt-12 max-w-5xl">
                 <p class="flex flex-wrap items-center gap-4 text-xs">
                     @if ($insight->category)
-                        <span class="mono uppercase tracking-[0.1em] text-crimson">{{ $insight->category->name }}</span>
+                        <span class="meta uppercase tracking-[0.1em] text-crimson">{{ $insight->category->name }}</span>
                     @endif
-                    <span class="mono text-muted">{{ __('portal.article.published') }} {{ $insight->published_at->translatedFormat('j F Y') }}</span>
-                    <span class="mono text-muted">{{ __('portal.article.minutes', ['count' => $minutes]) }}</span>
+                    <span class="meta text-muted">{{ __('portal.article.published') }} {{ $insight->published_at->translatedFormat('j F Y') }}</span>
+                    <span class="meta text-muted">{{ __('portal.article.minutes', ['count' => $minutes]) }}</span>
                 </p>
                 <h1 class="headline mt-6">{{ $insight->title }}</h1>
                 @if ($insight->excerpt)
@@ -38,8 +38,8 @@
         <div class="shell mt-14">
             <div class="cover-type aspect-[21/8] min-h-56" data-clip>
                 <div class="absolute inset-0 flex items-end justify-between p-8 sm:p-12" data-clip-inner>
-                    <span class="mono text-xs text-brass">{{ $insight->category?->name }}</span>
-                    <span class="font-serif text-[clamp(6rem,16vw,14rem)] leading-[0.7] text-paper/10" aria-hidden="true">Â§</span>
+                    <span class="meta text-xs text-brass">{{ $insight->category?->name }}</span>
+                    <span class="font-display text-[clamp(6rem,16vw,14rem)] leading-[0.7] text-paper/10" aria-hidden="true">§</span>
                 </div>
             </div>
         </div>
@@ -72,14 +72,14 @@
         @if ($related->isNotEmpty())
             <section class="border-t border-line bg-paper py-[var(--spacing-section)]" aria-labelledby="related-title">
                 <div class="shell">
-                    <h2 id="related-title" class="title-serif">{{ __('portal.article.related') }}</h2>
+                    <h2 id="related-title" class="title">{{ __('portal.article.related') }}</h2>
                     <ul class="mt-10 grid gap-px border border-line bg-line md:grid-cols-3" data-stagger>
                         @foreach ($related as $item)
                             <li class="bg-paper" data-stagger-item>
                                 <a href="{{ route('insights.show', ['slug' => $isEnglish ? $item->slug_en : $item->slug_id]) }}" class="group flex h-full flex-col justify-between gap-10 p-7 transition-colors hover:bg-alabaster">
-                                    <span class="mono text-xs text-muted">{{ $item->published_at->translatedFormat('j M Y') }}</span>
+                                    <span class="meta text-xs text-muted">{{ $item->published_at->translatedFormat('j M Y') }}</span>
                                     <span class="flex items-start gap-3">
-                                        <span class="flex-1 font-serif text-2xl leading-tight"><span class="link-slide">{{ $item->title }}</span></span>
+                                        <span class="flex-1 font-display text-xl leading-tight"><span class="link-slide">{{ $item->title }}</span></span>
                                         <x-glyph name="arrow-ne" :size="14" class="arrow-diagonal mt-2" />
                                     </span>
                                 </a>

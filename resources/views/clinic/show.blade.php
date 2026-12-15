@@ -21,9 +21,9 @@
             <div class="mt-12 grid-editorial gap-y-8">
                 <div class="col-span-12 lg:col-span-9">
                     <p class="flex flex-wrap items-center gap-4 text-xs">
-                        <a href="{{ route('clinic.index', ['category' => $question['category']]) }}" class="mono uppercase tracking-[0.1em] text-crimson">{{ $categories[$question['category']] }}</a>
-                        <span class="mono text-muted">{{ Carbon::parse($question['date'])->translatedFormat('j F Y') }}</span>
-                        <span class="mono text-muted">{{ __('portal.article.minutes', ['count' => $minutes]) }}</span>
+                        <a href="{{ route('clinic.index', ['category' => $question['category']]) }}" class="meta uppercase tracking-[0.1em] text-crimson">{{ $categories[$question['category']] }}</a>
+                        <span class="meta text-muted">{{ Carbon::parse($question['date'])->translatedFormat('j F Y') }}</span>
+                        <span class="meta text-muted">{{ __('portal.article.minutes', ['count' => $minutes]) }}</span>
                         <x-sample-badge class="text-muted" />
                     </p>
                     <h1 class="headline mt-6">{{ $question['title'] }}</h1>
@@ -60,9 +60,9 @@
                 <div class="prose-edit">
                     @foreach ($question['body'] as [$heading, $paragraph])
                         @unless ($loop->first)
-                            <h2 id="bagian-{{ $loop->iteration }}" class="scroll-mt-32">{{ $heading }}</h2>
+                            <h2 id="bagian-{{ $loop->iteration }}">{{ $heading }}</h2>
                         @else
-                            <h2 id="bagian-{{ $loop->iteration }}" class="!mt-0 scroll-mt-32">{{ $heading }}</h2>
+                            <h2 id="bagian-{{ $loop->iteration }}" class="!mt-0">{{ $heading }}</h2>
                         @endunless
                         <p>{{ $paragraph }}</p>
                     @endforeach
@@ -73,7 +73,7 @@
                     <h2 id="basis-title" class="field-label">{{ __('portal.clinic.legal_basis') }}</h2>
                     <ul class="mt-4">
                         @foreach ($question['basis'] as $basis)
-                            <li class="mono border-b border-line py-3 text-sm">{{ $basis }}</li>
+                            <li class="meta border-b border-line py-3 text-sm">{{ $basis }}</li>
                         @endforeach
                     </ul>
                     @if ($document)
@@ -92,16 +92,16 @@
         <section class="border-t border-line bg-paper py-[var(--spacing-section)]" aria-labelledby="related-title">
             <div class="shell">
                 <div class="flex flex-wrap items-end justify-between gap-6">
-                    <h2 id="related-title" class="title-serif">{{ __('portal.clinic.related') }}</h2>
+                    <h2 id="related-title" class="title">{{ __('portal.clinic.related') }}</h2>
                     <a href="{{ route('clinic.index') }}#ajukan" class="btn btn-crimson">{{ __('portal.clinic.ask_title') }} <x-glyph name="arrow-right" class="arrow" /></a>
                 </div>
                 <ul class="mt-10 grid gap-px border border-line bg-line md:grid-cols-3" data-stagger>
                     @foreach ($related as $item)
                         <li class="bg-paper" data-stagger-item>
                             <a href="{{ route('clinic.show', ['slug' => $item['slug']]) }}" class="group flex h-full flex-col justify-between gap-10 p-7 transition-colors hover:bg-alabaster">
-                                <span class="mono text-[0.65rem] uppercase tracking-[0.1em] text-crimson">{{ $categories[$item['category']] }}</span>
+                                <span class="meta text-[0.65rem] uppercase tracking-[0.1em] text-crimson">{{ $categories[$item['category']] }}</span>
                                 <span class="flex items-start gap-3">
-                                    <span class="flex-1 font-serif text-2xl leading-tight"><span class="link-slide">{{ $item['title'] }}</span></span>
+                                    <span class="flex-1 font-display text-xl leading-tight"><span class="link-slide">{{ $item['title'] }}</span></span>
                                     <x-glyph name="arrow-ne" :size="14" class="arrow-diagonal mt-2" />
                                 </span>
                             </a>

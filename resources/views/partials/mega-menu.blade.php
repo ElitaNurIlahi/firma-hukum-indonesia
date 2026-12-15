@@ -38,9 +38,9 @@
                             :aria-expanded="(open === '{{ $key }}').toString()"
                             class="group flex w-full items-baseline gap-5 py-5 text-left lg:py-6"
                         >
-                            <span class="mono w-8 text-xs text-brass">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                            <span class="meta w-8 text-xs text-brass">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                             <span
-                                class="font-serif text-[clamp(2.1rem,4.4vw,3.9rem)] leading-none tracking-[-0.02em] transition-[color,transform] duration-500 ease-[var(--ease-editorial)]"
+                                class="font-display text-[clamp(1.6rem,3.2vw,2.9rem)] leading-none tracking-[-0.02em] transition-[color,transform] duration-500 ease-[var(--ease-editorial)]"
                                 :class="active === '{{ $key }}' ? 'text-paper lg:translate-x-3' : 'text-paper/45'"
                             >{{ $pillar['label'] }}</span>
                             <x-glyph name="plus" :size="20" class="ml-auto self-center transition-transform duration-500 lg:hidden" x-bind:class="open === '{{ $key }}' && 'rotate-45'" />

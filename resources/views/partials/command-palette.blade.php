@@ -46,7 +46,7 @@
                 aria-autocomplete="list"
                 :aria-expanded="(results.length > 0).toString()"
                 :aria-activedescendant="results.length ? 'palette-option-' + active : null"
-                class="h-16 w-full bg-transparent font-serif text-2xl outline-none placeholder:text-muted/70"
+                class="h-16 w-full bg-transparent font-display font-medium text-xl outline-none placeholder:text-muted/70"
                 placeholder="{{ __('portal.search.placeholder') }}"
                 autocomplete="off"
                 spellcheck="false"
@@ -80,19 +80,19 @@
                         :class="index === active ? 'bg-alabaster' : ''"
                         class="group flex cursor-pointer items-start gap-4 border-b border-line px-5 py-4 last:border-b-0"
                     >
-                        <span class="mono mt-1 w-24 shrink-0 text-[0.65rem] uppercase tracking-[0.1em] text-crimson" x-text="result.label"></span>
+                        <span class="meta mt-1 w-24 shrink-0 text-[0.65rem] uppercase tracking-[0.1em] text-crimson" x-text="result.label"></span>
                         <span class="min-w-0 flex-1">
                             <span class="block font-medium leading-snug" x-text="result.title"></span>
                             <span class="mt-1 block truncate text-sm text-muted" x-text="result.excerpt"></span>
                         </span>
-                        <span class="mono hidden shrink-0 text-[0.65rem] text-muted sm:block" x-text="result.meta"></span>
+                        <span class="meta hidden shrink-0 text-[0.65rem] text-muted sm:block" x-text="result.meta"></span>
                         <x-glyph name="arrow-ne" :size="14" class="mt-1 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </li>
                 </template>
             </ul>
         </div>
 
-        <div class="mono flex items-center gap-5 border-t border-line bg-alabaster px-5 py-3 text-[0.65rem] text-muted">
+        <div class="meta flex items-center gap-5 border-t border-line bg-alabaster px-5 py-3 text-[0.65rem] text-muted">
             <span class="flex items-center gap-1.5"><span class="kbd">↑</span><span class="kbd">↓</span> {{ __('portal.search.navigate') }}</span>
             <span class="flex items-center gap-1.5"><span class="kbd">↵</span> {{ __('portal.search.open') }}</span>
             <span class="ml-auto hidden sm:block">{{ __('portal.search.hint') }} <span class="kbd" x-text="$store.ui.modKey">Ctrl</span> <span class="kbd">K</span> {{ __('portal.search.hint_suffix') }}</span>

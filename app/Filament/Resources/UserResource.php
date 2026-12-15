@@ -26,6 +26,8 @@ class UserResource extends CmsResource
 
     protected static array $manyToManyFields = [];
 
+    protected static array $requiredFields = ['email'];
+
     protected static function extraFormFields(): array
     {
         return [

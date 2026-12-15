@@ -27,6 +27,8 @@ class JobApplicationResource extends CmsResource
 
     protected static array $manyToManyFields = [];
 
+    protected static array $requiredFields = ['job_id', 'email', 'submitted_at'];
+
     protected static function extraHeaderActions(): array
     {
         return [

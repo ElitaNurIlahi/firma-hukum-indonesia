@@ -11,7 +11,7 @@
     <div class="shell flex h-[var(--spacing-header)] items-center gap-4 lg:gap-8">
         {{-- Brand --}}
         <a href="{{ route('home') }}" class="group flex shrink-0 items-center gap-3" aria-label="{{ $brandName }} — {{ __('portal.a11y.home') }}">
-            <span class="grid size-9 place-items-center rounded-full border border-current/40 font-serif text-xl leading-none transition-colors group-hover:border-current">F</span>
+            <span class="grid size-9 place-items-center rounded-full border border-current/40 font-display text-xl leading-none transition-colors group-hover:border-current">F</span>
             <span class="hidden text-[0.95rem] font-semibold tracking-[-0.02em] sm:block">{{ $brandName }}</span>
         </a>
 
@@ -34,7 +34,7 @@
             </button>
 
             {{-- Language switcher --}}
-            <nav class="mono flex items-center text-[0.72rem] tracking-[0.12em]" aria-label="{{ __('portal.a11y.language') }}">
+            <nav class="meta flex items-center text-[0.72rem] tracking-[0.12em]" aria-label="{{ __('portal.a11y.language') }}">
                 @foreach (LaravelLocalization::getSupportedLocales() as $code => $properties)
                     @if ($code === $currentLocale)
                         <span aria-current="true" class="px-1.5 py-2 font-semibold">{{ strtoupper($code) }}</span>

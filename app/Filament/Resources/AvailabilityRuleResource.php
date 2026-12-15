@@ -23,4 +23,8 @@ class AvailabilityRuleResource extends CmsResource
     protected static array $mediaCollections = [];
 
     protected static array $manyToManyFields = [];
+
+    protected static array $requiredFields = ['weekday', 'starts_at', 'ends_at'];
+
+    protected static array $fieldDefaults = ['slot_duration_minutes' => 30, 'capacity' => 1, 'is_active' => true];
 }

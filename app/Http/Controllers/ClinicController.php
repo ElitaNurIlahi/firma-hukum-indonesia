@@ -7,7 +7,9 @@ use App\Support\PortalContent;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
 class ClinicController extends Controller
@@ -15,9 +17,8 @@ class ClinicController extends Controller
     public function index(Request $request): View
     {
         $categories = PortalContent::clinicCategories();
-        $category = array_key_exists((string) $request->query('category'), $categories)
-            ? (string) $request->query('category')
-            : null;
+        $category = $this->queryText($request, 'category');
+        $category = array_key_exists($category, $categories) ? $category : null;
 
         return view('clinic.index', [
             'categories' => $categories,
@@ -47,7 +48,9 @@ class ClinicController extends Controller
     {
         $categories = PortalContent::clinicCategories();
 
-        $data = $request->validate([
+        $formUrl = LaravelLocalization::getURLFromRouteNameTranslated(app()->getLocale(), 'routes.clinic').'#ajukan';
+
+        $validator = Validator::make($request->all(), [
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'email:rfc', 'max:190'],
             'phone' => ['nullable', 'string', 'max:40'],
@@ -55,6 +58,13 @@ class ClinicController extends Controller
             'question' => ['required', 'string', 'min:20', 'max:5000'],
             'consent' => ['accepted'],
         ]);
+
+        // The form sits far down the page: land on it so the errors are visible.
+        if ($validator->fails()) {
+            throw (new ValidationException($validator))->redirectTo($formUrl);
+        }
+
+        $data = $validator->validated();
 
         Consultation::create([
             'name' => $data['name'],
@@ -67,7 +77,7 @@ class ClinicController extends Controller
         ]);
 
         return redirect()
-            ->to(LaravelLocalization::getURLFromRouteNameTranslated(app()->getLocale(), 'routes.clinic').'#ajukan')
+            ->to($formUrl)
             ->with('clinic_sent', true);
     }
 }

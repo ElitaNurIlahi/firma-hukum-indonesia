@@ -41,12 +41,11 @@ export function initMotion() {
 }
 
 function initSmoothScroll() {
-    const headerOffset = () => -(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--spacing-header')) * 16 || 76) - 16;
-
     const lenis = new Lenis({
         lerp: 0.1,
         smoothWheel: true,
-        anchors: { offset: headerOffset() },
+        // Lenis already honours the header offset in `scroll-padding-top` (app.css).
+        anchors: true,
     });
 
     lenis.on('scroll', ScrollTrigger.update);

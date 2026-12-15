@@ -18,9 +18,13 @@ class RedirectResource extends CmsResource
 
     protected static array $tableFields = ['from_path', 'to_path', 'status_code', 'is_active'];
 
-    protected static array $selectOptions = [];
+    protected static array $selectOptions = ['status_code' => [301 => '301 (permanent)', 302 => '302 (temporary)']];
 
     protected static array $mediaCollections = [];
 
     protected static array $manyToManyFields = [];
+
+    protected static array $requiredFields = ['to_path'];
+
+    protected static array $fieldDefaults = ['status_code' => 301, 'is_active' => true];
 }

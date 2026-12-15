@@ -15,5 +15,5 @@
     >
         <x-glyph name="link" :size="15" />
     </button>
-    <span x-show="copied" x-transition.opacity class="mono text-xs text-muted" role="status">{{ __('portal.article.copied') }}</span>
+    <span x-show="copied" x-transition.opacity class="meta text-xs text-muted" role="status">{{ __('portal.article.copied') }}</span>
 </div>

@@ -23,4 +23,6 @@ class OfficeResource extends CmsResource
     protected static array $mediaCollections = [];
 
     protected static array $manyToManyFields = [];
+
+    protected static array $requiredFields = ['address'];
 }

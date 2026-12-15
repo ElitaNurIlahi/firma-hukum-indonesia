@@ -103,7 +103,7 @@ resources/
 
 ### Design tokens
 
-Didefinisikan di blok `@theme` pada `resources/css/app.css`, sehingga langsung tersedia sebagai utility Tailwind (`bg-obsidian`, `text-crimson`, `font-serif`, `ease-[var(--ease-editorial)]`, …).
+Didefinisikan di blok `@theme` pada `resources/css/app.css`, sehingga langsung tersedia sebagai utility Tailwind (`bg-obsidian`, `text-crimson`, `font-display`, `ease-[var(--ease-editorial)]`, …).
 
 | Kelompok | Token |
 | --- | --- |
@@ -112,7 +112,7 @@ Didefinisikan di blok `@theme` pada `resources/css/app.css`, sehingga langsung t
 | Garis | `line #E2E0DB`, `line-dark rgba(255,255,255,.12)` |
 | Aksen | `crimson #9E1B32` (di permukaan terang), `brass #C5A059` (di permukaan gelap), dipisah demi kontras |
 | Dampak | `impact-high`, `impact-mid`, `impact-low` |
-| Tipografi | `font-serif` Instrument Serif, `font-sans` Plus Jakarta Sans, `font-mono` JetBrains Mono |
+| Tipografi | `font-sans` Plus Jakarta Sans untuk semua teks (judul: `.display`, `.headline`, `.title`, `.font-display`; angka dan metadata: `.meta`) |
 | Ukuran | `text-display`, `text-headline`, `text-title`, `text-micro` |
 | Ruang | `spacing-gutter`, `spacing-section`, `spacing-header` |
 | Gerak | `ease-editorial cubic-bezier(.16,1,.3,1)`, `ease-elastic`, `duration-fast/base/slow/reveal` |

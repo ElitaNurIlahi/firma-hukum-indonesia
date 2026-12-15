@@ -3,7 +3,7 @@
         <div class="grid-editorial gap-y-14">
             <div class="col-span-12 lg:col-span-4">
                 <a href="{{ route('home') }}" class="flex items-center gap-3">
-                    <span class="grid size-10 place-items-center rounded-full border border-paper/40 font-serif text-2xl leading-none">F</span>
+                    <span class="grid size-10 place-items-center rounded-full border border-paper/40 font-display text-xl leading-none">F</span>
                     <span class="text-base font-semibold tracking-[-0.02em]">{{ $brandName }}</span>
                 </a>
                 <p class="mt-6 max-w-xs text-sm leading-relaxed text-muted-dark">{{ __('portal.footer.about') }}</p>
@@ -43,7 +43,13 @@
                     <h2 class="field-label">{{ __('portal.footer.corporate') }}</h2>
                     <ul class="mt-5 grid gap-3 text-sm">
                         @forelse ($footerLinks as $link)
-                            <li><a href="{{ $link->url }}" class="link-slide text-paper/80 hover:text-paper">{{ $link->label }}</a></li>
+                            <li>
+                                @if ($link->url)
+                                    <a href="{{ $link->url }}" class="link-slide text-paper/80 hover:text-paper">{{ $link->label }}</a>
+                                @else
+                                    <span class="text-paper/45">{{ $link->label }}</span>
+                                @endif
+                            </li>
                         @empty
                             {{-- Until these pages exist in the CMS, list them without pretending they are links. --}}
                             @foreach (__('portal.footer.corporate_items') as $label)
@@ -56,7 +62,7 @@
         </div>
 
         {{-- Oversized wordmark --}}
-        <p class="pointer-events-none mt-24 select-none whitespace-nowrap font-serif text-[clamp(3rem,11.5vw,11rem)] leading-[0.85] tracking-[-0.03em] text-paper/[0.07]" aria-hidden="true" data-parallax="-8">
+        <p class="pointer-events-none mt-24 select-none whitespace-nowrap font-display text-[clamp(2.2rem,8.2vw,7.8rem)] leading-[0.85] tracking-[-0.03em] text-paper/[0.07]" aria-hidden="true" data-parallax="-8">
             {{ $brandName }}
         </p>
 

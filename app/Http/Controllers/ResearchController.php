@@ -15,7 +15,7 @@ class ResearchController extends Controller
             : 'regulations';
 
         $documents = PortalContent::documents();
-        $selected = $request->filled('doc') ? PortalContent::document((string) $request->query('doc')) : null;
+        $selected = PortalContent::document($this->queryText($request, 'doc'));
 
         if ($selected) {
             $collection = $selected['collection'];
@@ -25,7 +25,7 @@ class ResearchController extends Controller
             'collection' => $collection,
             'documents' => $documents,
             'selected' => $selected,
-            'query' => (string) $request->query('q', ''),
+            'query' => $this->queryText($request, 'q'),
         ]);
     }
 }

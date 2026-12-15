@@ -55,7 +55,8 @@
             </div>
         </div>
 
-        <div class="shell grid gap-px py-0 lg:grid-cols-12" :class="focus ? 'bg-line-dark' : 'bg-line'">
+        <div class="shell">
+        <div class="grid gap-px lg:grid-cols-12" :class="focus ? 'bg-line-dark' : 'bg-line'">
             {{-- Pane 1: filters + results --}}
             <section x-show="!focus" class="lg:col-span-4 xl:col-span-3" :class="focus ? 'bg-charcoal' : 'bg-alabaster'" aria-label="{{ __('portal.research.filter') }}">
                 <div class="grid gap-5 py-8 lg:pr-8">
@@ -79,7 +80,7 @@
                             </select>
                         </label>
                     </div>
-                    <p class="mono text-xs text-muted" aria-live="polite" x-text="@js(__('portal.research.results', ['count' => '__COUNT__'])).replace('__COUNT__', filtered.length)"></p>
+                    <p class="meta text-xs text-muted" aria-live="polite" x-text="@js(__('portal.research.results', ['count' => '__COUNT__'])).replace('__COUNT__', filtered.length)"></p>
                 </div>
 
                 <ul class="border-t border-line lg:max-h-[calc(100svh-var(--spacing-header)-2rem)] lg:overflow-y-auto" data-lenis-prevent>
@@ -87,9 +88,9 @@
                         <li class="row-edit lg:pr-4">
                             <button type="button" x-on:click="select(document.slug)" :aria-current="(selectedSlug === document.slug).toString()" class="group relative block w-full py-5 pl-4 text-left">
                                 <span class="absolute inset-y-3 left-0 w-0.5 bg-crimson transition-opacity" :class="selectedSlug === document.slug ? 'opacity-100' : 'opacity-0'"></span>
-                                <span class="mono block text-xs text-crimson" x-text="document.number"></span>
+                                <span class="meta block text-xs text-crimson" x-text="document.number"></span>
                                 <span class="mt-1.5 block font-medium leading-snug" x-text="document.title"></span>
-                                <span class="mt-2 flex gap-3 text-xs text-muted"><span x-text="document.status"></span><span class="mono" x-text="document.year"></span></span>
+                                <span class="mt-2 flex gap-3 text-xs text-muted"><span x-text="document.status"></span><span class="meta" x-text="document.year"></span></span>
                             </button>
                         </li>
                     </template>
@@ -100,7 +101,7 @@
             {{-- Pane 2: reader --}}
             <article
                 x-ref="reader"
-                class="min-h-[60svh] scroll-mt-[calc(var(--spacing-header)+1rem)] transition-colors"
+                class="min-h-[60svh] transition-colors"
                 :class="[focus ? 'bg-charcoal lg:col-span-12' : 'bg-paper lg:col-span-8 xl:col-span-6']"
                 aria-live="polite"
             >
@@ -115,9 +116,9 @@
                     </template>
                     <template x-if="current">
                         <div>
-                            <p class="mono text-xs" :class="focus ? 'text-muted-dark' : 'text-muted'" x-text="current.kicker"></p>
-                            <p class="mono mt-6 text-sm" :class="focus ? 'text-brass' : 'text-crimson'" x-text="current.number"></p>
-                            <h2 class="headline mt-4 text-[clamp(2rem,3.4vw,3.2rem)]" x-text="current.title"></h2>
+                            <p class="meta text-xs" :class="focus ? 'text-muted-dark' : 'text-muted'" x-text="current.kicker"></p>
+                            <p class="meta mt-6 text-sm" :class="focus ? 'text-brass' : 'text-crimson'" x-text="current.number"></p>
+                            <h2 class="headline mt-4 text-[clamp(1.6rem,2.5vw,2.25rem)]" x-text="current.title"></h2>
                             <dl class="mt-10 grid grid-cols-3 border-y text-sm" :class="focus ? 'border-line-dark' : 'border-line'">
                                 <div class="py-4 pr-4">
                                     <dt class="field-label">{{ __('portal.research.filter_type') }}</dt>
@@ -129,11 +130,11 @@
                                 </div>
                                 <div class="py-4 pl-4">
                                     <dt class="field-label">{{ __('portal.research.issued') }}</dt>
-                                    <dd class="mono mt-1" x-text="current.issued"></dd>
+                                    <dd class="meta mt-1" x-text="current.issued"></dd>
                                 </div>
                             </dl>
                             <h3 class="field-label mt-12">{{ __('portal.research.summary') }}</h3>
-                            <p class="mt-4 font-serif text-[1.6rem] leading-[1.45]" x-text="current.summary"></p>
+                            <p class="mt-4 text-[1.125rem] leading-[1.8]" x-text="current.summary"></p>
                             <a :href="current.source" target="_blank" rel="noopener noreferrer" class="group mt-12 inline-flex items-center gap-3 text-sm font-semibold">
                                 <span class="link-slide">{{ __('portal.research.source') }}</span> <x-glyph name="arrow-ne" :size="14" class="arrow-diagonal" />
                             </a>
@@ -146,7 +147,7 @@
             <aside
                 id="asisten"
                 x-show="!focus"
-                class="on-dark scroll-mt-[calc(var(--spacing-header)+1rem)] bg-obsidian text-paper lg:col-span-12 xl:col-span-3"
+                class="on-dark bg-obsidian text-paper lg:col-span-12 xl:col-span-3"
                 aria-labelledby="assistant-title"
             >
                 <div class="flex h-full flex-col px-6 py-8 xl:sticky xl:top-[var(--spacing-header)] xl:max-h-[calc(100svh-var(--spacing-header))]">
@@ -165,14 +166,14 @@
                                     <div class="text-sm leading-relaxed">
                                         <p class="text-paper/80" x-text="message.text"></p>
                                         <ul class="mt-3 space-y-2" x-show="message.results.length">
-                                            <template x-for="result in message.results" :key="result.url">
+                                            <template x-for="(result, position) in message.results" :key="result.url + position">
                                                 <li>
                                                     <a
                                                         :href="result.url"
                                                         x-on:click="if (result.doc && byslug(result.doc)) { $event.preventDefault(); select(result.doc) }"
                                                         class="group block border border-line-dark p-3 transition-colors hover:border-paper/50"
                                                     >
-                                                        <span class="mono block text-[0.6rem] uppercase tracking-[0.1em] text-brass" x-text="result.label"></span>
+                                                        <span class="meta block text-[0.6rem] uppercase tracking-[0.1em] text-brass" x-text="result.label"></span>
                                                         <span class="mt-1 block leading-snug" x-text="result.title"></span>
                                                     </a>
                                                 </li>
@@ -182,7 +183,7 @@
                                 </template>
                             </li>
                         </template>
-                        <li x-show="thinking" class="mono text-xs text-muted-dark">{{ __('portal.research.assistant_working') }}</li>
+                        <li x-show="thinking" class="meta text-xs text-muted-dark">{{ __('portal.research.assistant_working') }}</li>
                     </ol>
 
                     <form x-on:submit.prevent="ask()" class="mt-6 border-t border-line-dark pt-4">
@@ -204,6 +205,7 @@
                     </form>
                 </div>
             </aside>
+        </div>
         </div>
     </div>
 

@@ -27,6 +27,8 @@ class ContactMessageResource extends CmsResource
 
     protected static array $manyToManyFields = [];
 
+    protected static array $requiredFields = ['email', 'message'];
+
     protected static function extraHeaderActions(): array
     {
         return [

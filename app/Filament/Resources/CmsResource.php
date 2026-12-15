@@ -15,6 +15,8 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -44,6 +46,12 @@ abstract class CmsResource extends Resource
 
     protected static array $manyToManyFields = [];
 
+    /** Fields this resource cannot be saved without, on top of the shared ones in makeFormField(). */
+    protected static array $requiredFields = [];
+
+    /** Initial values for the create form; mirrors the column defaults in the migrations. */
+    protected static array $fieldDefaults = [];
+
     public static function form(Form $form): Form
     {
         $model = new (static::getModel());
@@ -59,13 +67,13 @@ abstract class CmsResource extends Resource
 
             if (in_array($field, $translatable, true)) {
                 foreach (array_keys($translations) as $locale) {
-                    $translations[$locale][] = static::makeFormField("{$field}.{$locale}", $field, $model);
+                    $translations[$locale][] = static::configuredFormField("{$field}.{$locale}", $field, $model);
                 }
 
                 continue;
             }
 
-            $fields[] = static::makeFormField($field, $field, $model);
+            $fields[] = static::configuredFormField($field, $field, $model);
         }
 
         $schema = $fields;
@@ -333,6 +341,30 @@ abstract class CmsResource extends Resource
         return in_array(SoftDeletes::class, class_uses_recursive(static::getModel()), true);
     }
 
+    /**
+     * Columns with a database default are NOT NULL, so a blank input must fail validation
+     * rather than reach the database as null.
+     */
+    private static function configuredFormField(string $statePath, string $attribute, Model $model): Forms\Components\Field
+    {
+        $field = static::makeFormField($statePath, $attribute, $model);
+        $defaults = static::$fieldDefaults + ['sort_order' => 0];
+        $hasDefault = array_key_exists($attribute, $defaults);
+
+        if ($hasDefault) {
+            $field->default($defaults[$attribute]);
+        }
+
+        if (
+            in_array($attribute, static::$requiredFields, true)
+            || ($hasDefault && ! $field instanceof Forms\Components\Toggle)
+        ) {
+            $field->required();
+        }
+
+        return $field;
+    }
+
     protected static function makeFormField(string $statePath, string $attribute, Model $model): Forms\Components\Field
     {
         $label = Str::headline($attribute);
@@ -394,7 +426,7 @@ abstract class CmsResource extends Resource
                 ->required();
         }
 
-        if (str_ends_with($attribute, '_id') || in_array($attribute, ['handled_by', 'assigned_to', 'reviewed_by', 'updated_by'], true)) {
+        if (static::relationMethodForField($attribute) !== null) {
             return static::makeRelationshipField($statePath, $attribute, $model);
         }
 
@@ -558,7 +590,11 @@ abstract class CmsResource extends Resource
 
     private static function relationMethodForField(string $field): ?string
     {
-        if (! str_ends_with($field, '_id') && ! in_array($field, ['handled_by', 'assigned_to', 'reviewed_by', 'updated_by'], true)) {
+        // slug_id is the Indonesian slug, not a foreign key.
+        if (
+            $field === 'slug_id'
+            || (! str_ends_with($field, '_id') && ! in_array($field, ['handled_by', 'assigned_to', 'reviewed_by', 'updated_by', 'created_by'], true))
+        ) {
             return null;
         }
 
@@ -567,6 +603,7 @@ abstract class CmsResource extends Resource
             'assigned_to' => 'assignedTo',
             'reviewed_by' => 'reviewedBy',
             'updated_by' => 'updatedBy',
+            'created_by' => 'createdBy',
             default => Str::camel($field === 'parent_id' ? 'parent' : Str::beforeLast($field, '_id')),
         };
     }
@@ -578,9 +615,14 @@ abstract class CmsResource extends Resource
             return $field;
         }
 
-        $relatedModel = $model->{$relation}()->getRelated();
-        foreach (['name', 'title', 'email'] as $attribute) {
-            if (array_key_exists($attribute, $relatedModel->getAttributes())) {
+        $relationship = $model->{$relation}();
+        if ($relationship instanceof MorphTo) {
+            return $field;
+        }
+
+        $relatedModel = $relationship->getRelated();
+        foreach (['name', 'title', 'label', 'email'] as $attribute) {
+            if ($relatedModel->isFillable($attribute)) {
                 return $relation.'.'.$attribute;
             }
         }

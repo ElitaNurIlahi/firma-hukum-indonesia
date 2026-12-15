@@ -80,6 +80,11 @@ trait HandlesCmsForms
             ]);
         }
 
+        // Public queries need a publication date; publishing without one means "now".
+        if (($data['status'] ?? null) === 'published' && array_key_exists('published_at', $data) && blank($data['published_at'])) {
+            $data['published_at'] = now();
+        }
+
         $this->pendingCmsRoles = $data['roles'] ?? [];
         unset($data['roles']);
 
