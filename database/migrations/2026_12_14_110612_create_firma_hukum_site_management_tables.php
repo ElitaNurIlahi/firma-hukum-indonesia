@@ -72,7 +72,8 @@ return new class extends Migration
             $table->string('change_note')->nullable();
             $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
-            $table->unique(['revisionable_type', 'revisionable_id', 'version']);
+            // The generated name is 66 characters; MySQL allows 64.
+            $table->unique(['revisionable_type', 'revisionable_id', 'version'], 'content_revisions_version_unique');
         });
     }
 
